@@ -21,7 +21,7 @@ export const metadata = {
   // Google Search Console (URL-prefix verification, HTML tag method — the
   // apex DNS is an alias record and won't take a TXT). Pinned in seo.test.
   verification: {
-    google: "4S0c-uOuQGgZRH2hVcfg2OgIaKv8qAWb6W8PjiZn0bk",
+    google: "i_T1U84_DSFuS70FRADYHdOwbP9E52_4AlBILRRb3iE",
   },
   openGraph: {
     type: "website",

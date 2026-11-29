@@ -32,7 +32,7 @@ test("root metadata and homepage JSON-LD target Spanish-language SEO", () => {
   assert.match(layout, /metadataBase: new URL\("https:\/\/fcpqroo\.mx"\)/);
   assert.match(
     layout,
-    /verification: \{\s*google: "4S0c-uOuQGgZRH2hVcfg2OgIaKv8qAWb6W8PjiZn0bk"/,
+    /verification: \{\s*google: "i_T1U84_DSFuS70FRADYHdOwbP9E52_4AlBILRRb3iE"/,
     "the Google Search Console verification token ships in the root metadata (pinned — DNS apex is an alias record)",
   );
   assert.match(layout, /canonical: "\/"/);
