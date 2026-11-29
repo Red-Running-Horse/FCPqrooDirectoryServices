@@ -18,6 +18,11 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
+  // Google Search Console (URL-prefix verification, HTML tag method — the
+  // apex DNS is an alias record and won't take a TXT). Pinned in seo.test.
+  verification: {
+    google: "4S0c-uOuQGgZRH2hVcfg2OgIaKv8qAWb6W8PjiZn0bk",
+  },
   openGraph: {
     type: "website",
     locale: "es_MX",
