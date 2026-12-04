@@ -179,6 +179,42 @@ const events = [
     lastUpdated: "2026-10-15",
   },
   {
+    id: "caravana-navidena-2026",
+    title: { es: "Caravana Navideña 2026", en: "Christmas Caravan 2026" },
+    description: {
+      es: "Recorrido lleno de alegría, luces y espíritu navideño por las calles de Felipe Carrillo Puerto, con toda la familia. Punto de inicio: Av. Santiago Pacheco Cruz, a la altura de la tienda Ex ISSSTE.",
+      en: "A route full of joy, lights and Christmas spirit through the streets of Felipe Carrillo Puerto, for the whole family. Starting point: Av. Santiago Pacheco Cruz, at the former ISSSTE store.",
+    },
+    startAt: "2026-12-04T18:00:00-05:00",
+    endAt: "2026-12-04T23:59:59-05:00",
+    venue: {
+      name: { es: "Av. Santiago Pacheco Cruz (Ex ISSSTE), Felipe Carrillo Puerto", en: "Av. Santiago Pacheco Cruz (Ex ISSSTE), Felipe Carrillo Puerto" },
+      latitude: 19.576685,
+      longitude: -88.059622,
+    },
+    category: "culture",
+    contactNote: "Verified from the organizer's Facebook post, Dec 4 2026 (same-day). End time not published; listed through the evening.",
+    sourceUrl: "https://www.facebook.com/share/p/1ZiH2s5qFD/",
+    status: "published",
+    lastUpdated: "2026-12-04",
+  },
+  {
+    id: "festival-navideno-2026",
+    title: { es: "Festival Navideño 2026", en: "Christmas Festival 2026" },
+    description: {
+      es: "Noche de alegría, música y tradición en el Parque Principal Ignacio Zaragoza: caravana navideña, posada, concursos y un gran show para compartir en familia. ¡Ven con toda tu familia!",
+      en: "A night of joy, music and tradition at Parque Principal Ignacio Zaragoza: Christmas caravan, posada, contests and a big show to share with the family. Bring the whole family!",
+    },
+    startAt: "2026-12-04",
+    endAt: "2026-12-04",
+    venue: { placeId: "plaza-civica-parque-de-las-palapas-monumento-felipe-carrillo-puerto" },
+    category: "culture",
+    contactNote: "Verified from the organizer's Facebook post, Dec 4 2026 (same-day). No start time published; the festival runs today at the main plaza.",
+    sourceUrl: "https://www.facebook.com/share/p/19zd4Ao1UX/",
+    status: "published",
+    lastUpdated: "2026-12-04",
+  },
+  {
     id: "juntas-florecemos-2026",
     title: {
       es: "Juntas Florecemos — Encuentro de Mujeres",
