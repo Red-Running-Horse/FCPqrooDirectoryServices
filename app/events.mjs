@@ -193,6 +193,10 @@ const events = [
       longitude: -88.059622,
     },
     category: "culture",
+    image: {
+      url: "/img/eventos/caravana-navidena-2026.webp",
+      alt: { es: "Cartel de la Caravana Navideña 2026", en: "Poster for the 2026 Christmas Caravan" },
+    },
     contactNote: "Verified from the organizer's Facebook post, Dec 4 2026 (same-day). End time not published; listed through the evening.",
     sourceUrl: "https://www.facebook.com/share/p/1ZiH2s5qFD/",
     status: "published",
@@ -209,6 +213,10 @@ const events = [
     endAt: "2026-12-04",
     venue: { placeId: "plaza-civica-parque-de-las-palapas-monumento-felipe-carrillo-puerto" },
     category: "culture",
+    image: {
+      url: "/img/eventos/festival-navideno-2026.webp",
+      alt: { es: "Cartel del Festival Navideño 2026", en: "Poster for the 2026 Christmas Festival" },
+    },
     contactNote: "Verified from the organizer's Facebook post, Dec 4 2026 (same-day). No start time published; the festival runs today at the main plaza.",
     sourceUrl: "https://www.facebook.com/share/p/19zd4Ao1UX/",
     status: "published",
@@ -265,6 +273,34 @@ const events = [
     sourceUrl: "https://www.facebook.com/share/p/1Knw99fTcP/",
     status: "published",
     lastUpdated: "2026-11-29",
+  },
+  {
+    id: "taller-derechos-agrarios-mujeres-2026",
+    title: {
+      es: "Taller: Derechos Agrarios de las Mujeres",
+      en: "Workshop: Women's Agrarian Rights",
+    },
+    description: {
+      es: "El Ayuntamiento de Felipe Carrillo Puerto invita al taller impulsado por la SEDATU: un espacio para conocer los derechos agrarios de las mujeres, resolver dudas y recibir orientación gratuita sobre trámites relacionados con la propiedad de la tierra. Acércate, infórmate y conoce tus derechos.",
+      en: "The Felipe Carrillo Puerto city council invites you to this workshop backed by SEDATU: a space to learn about women's agrarian rights, get questions answered and receive free guidance on land-ownership procedures. Come, learn and know your rights.",
+    },
+    startAt: "2026-12-19T10:00:00-05:00",
+    endAt: "2026-12-19T12:30:00-05:00",
+    venue: {
+      name: { es: "Casa Ejidal de Felipe Carrillo Puerto", en: "Casa Ejidal de Felipe Carrillo Puerto" },
+      latitude: 19.58247797882816,
+      longitude: -88.05112744106908,
+    },
+    category: "culture",
+    cost: { es: "Orientación gratuita", en: "Free guidance" },
+    image: {
+      url: "/img/eventos/taller-derechos-agrarios-mujeres-2026.webp",
+      alt: { es: "Cartel del taller Derechos Agrarios de las Mujeres", en: "Poster for the Women's Agrarian Rights workshop" },
+    },
+    contactNote: "Verified from the city council's Facebook post, Dec 2026. Organized with SEDATU (Secretaría de Desarrollo Agrario, Territorial y Urbano).",
+    sourceUrl: "https://www.facebook.com/share/p/1E9Qth6Sja/",
+    status: "published",
+    lastUpdated: "2026-12-04",
   },
 ];
 
