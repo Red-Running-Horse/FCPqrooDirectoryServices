@@ -179,29 +179,6 @@ const events = [
     lastUpdated: "2026-10-15",
   },
   {
-    id: "piedras-vivas-fest-2026",
-    title: { es: "Piedras Vivas Fest — 2.ª edición", en: "Piedras Vivas Fest — 2nd Edition" },
-    description: {
-      es: "Segunda edición del festival de alabanza del Ministerio Piedras Vivas en el domo doble de la colonia Cecilio Chi: música cristiana en vivo, con un invitado local (banda o rapero) elegido por votación en redes.",
-      en: "Second edition of the Piedras Vivas Ministry worship festival at the Cecilio Chi double dome: live Christian music, with a local guest (band or rapper) chosen by vote on social media.",
-    },
-    startAt: "2026-11-27",
-    venue: {
-      name: { es: "Domo doble, Colonia Cecilio Chi, Felipe Carrillo Puerto", en: "Domo doble, Colonia Cecilio Chi, Felipe Carrillo Puerto" },
-      latitude: 19.579347084416455,
-      longitude: -88.05433233045568,
-    },
-    category: "culture",
-    image: {
-      url: "/img/eventos/piedras-vivas-fest-2026.webp",
-      alt: { es: "Cartel del Piedras Vivas Fest 2026", en: "Poster for Piedras Vivas Fest 2026" },
-    },
-    contactNote: "Verified from the organizer's Facebook post, Nov 2026. Start time not published; lineup partially open (local guest by mentions).",
-    sourceUrl: "https://www.facebook.com/share/1E6PG5DPCd/",
-    status: "published",
-    lastUpdated: "2026-11-19",
-  },
-  {
     id: "juntas-florecemos-2026",
     title: {
       es: "Juntas Florecemos — Encuentro de Mujeres",
