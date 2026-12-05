@@ -406,3 +406,18 @@ test("place portal share link: copies the canonical /?lugar=<id> deep link (user
   assert.match(source, /link copied/, "EN copied feedback");
   assert.match(source, /useState\(false\)/, "transient copied state");
 });
+
+test("place photos are a swipeable scroll-snap carousel (user directive)", () => {
+  const source = readFileSync(new URL("../app/place-portal.js", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../app/style.css", import.meta.url), "utf8");
+  assert.match(source, /className="place-portal__photos"/, "gallery container renders");
+  assert.match(source, /className="place-portal__photo"/, "slides render");
+  const gallery = css.match(/\.place-portal__photos\s*\{[^}]*\}/s)?.[0] ?? "";
+  assert.match(gallery, /overflow-x:\s*auto/, "horizontal scrolling");
+  assert.match(gallery, /scroll-snap-type:\s*x mandatory/, "snap per photo");
+  assert.doesNotMatch(gallery, /flex-direction:\s*column/, "no longer a vertical stack");
+  const slide = css.match(/\.place-portal__photo\s*\{[^}]*\}/s)?.[0] ?? "";
+  assert.match(slide, /scroll-snap-align/, "slides snap into place");
+  assert.match(slide, /flex:\s*0 0 100%/, "full-width slides");
+  assert.match(slide, /aspect-ratio:\s*3 \/ 2/, "fixed 3:2 box (CLS)");
+});

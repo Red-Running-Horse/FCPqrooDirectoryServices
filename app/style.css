@@ -576,23 +576,29 @@ p {
   margin-top: 0.5rem;
 }
 
-/* Place photos (user directive): stacked fixed-ratio boxes — a fixed
-   aspect-ratio reserves space before decode (CLS), object-fit crops varied
-   sources to the same box. */
+/* Place photos (user directive): a swipeable scroll-snap carousel. Full-width
+   slides in a horizontal strip — drag or swipe sideways, each photo snaps
+   into place. A fixed aspect-ratio reserves space before decode (CLS);
+   object-fit crops varied sources to the same box. */
 .place-portal__photos {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
   margin: 0.5rem 0 0.75rem;
+  border-radius: 8px;
 }
 
 .place-portal__photo {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: 8px;
   background: var(--sand);
+  border-radius: 8px;
 }
 
 .status-badge {

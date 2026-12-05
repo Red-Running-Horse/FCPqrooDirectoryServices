@@ -432,5 +432,17 @@
       "es": "Camino al Mar Hotel",
       "en": "Camino al Mar Hotel"
     }
+  },
+  {
+    "id": "el-azulejo",
+    "category": "food",
+    "latitude": 19.579332234185408,
+    "longitude": -88.04439958088626,
+    "status": "verified",
+    "locationAccuracy": "exact",
+    "name": {
+      "es": "El Azulejo",
+      "en": "El Azulejo"
+    }
   }
 ]

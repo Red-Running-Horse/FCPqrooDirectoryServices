@@ -92,6 +92,8 @@ export default function PlacePortal({
             <span className={`status-badge status-badge--${view.status}`}>{view.statusLabel}</span>
           </p>
           {view.photos && (
+            // Swipeable gallery (user directive): full-width slides in a
+            // scroll-snap strip — drag or swipe sideways, each photo snaps.
             <div className="place-portal__photos">
               {view.photos.map((photo) => (
                 // eslint-disable-next-line @next/next/no-img-element

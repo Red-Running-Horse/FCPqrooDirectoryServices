@@ -523,7 +523,7 @@ const nojkaajTour = {
   verificationSourceUrls: [],
   verificationNotes: "Listing provided by the tour operator; meeting point pinned approximately at Plaza Cívica and not GPS-verified. Price ($3,500 MXN for 2), schedule and inclusions are per the operator's promotional copy — verify all details with the operator before publishing. Schedules and inclusions change — confirm all details with the operator when booking.",
   lastUpdated: "2026-10-08",
-  tourPage: { url: "/tours/noj-kaaj" },
+  tourPage: { url: "/tours/tulum-noj-kaaj" },
 };
 
 export const nonMappablePlaces = [];
@@ -1388,6 +1388,40 @@ export const attractions = [
     },
     contactNote: "Phone number comes from the kayak-rental line — confirm it doubles as the hotel contact. Rate MXN500/night per the owner's post.",
     lastUpdated: "2026-11-21",
+  },
+  {
+    id: "el-azulejo",
+    category: "food",
+    name: { es: "El Azulejo", en: "El Azulejo" },
+    description: {
+      es: "Tienda de abarrotes con de todo un poco para las emergencias del hogar — y lo que la hace especial: los mejores precios del pueblo. Venden a granel café, vino y cigarros a muy buen precio, y tienen gran variedad de artículos para fumar: cigarros especializados, pipas y papeles. Busca cosas raras aquí, y platica con Martín, el dueño más amable.",
+      en: "A convenience store with a bit of everything for home emergencies — and what makes it special: the best prices in town. Bulk coffee, wine and cigarettes at very good prices, plus a wide range of smoking supplies — specialty cigarettes, pipes and papers. Look for odd things here, and say hi to Martín, the friendliest store owner.",
+    },
+    latitude: 19.579332234185408,
+    longitude: -88.04439958088626,
+    status: "verified",
+    locationAccuracy: "exact",
+    directionsUrl: "https://maps.app.goo.gl/ESokLKtN5msPPNno6",
+    hoursDisplay: { es: "Lunes a domingo, 9:00 AM – 6:00 PM", en: "Monday to Sunday, 9:00 AM – 6:00 PM" },
+    verificationNote: {
+      es: "Verificado en campo por el equipo (dic 2026): precios, surtido a granel y atención del dueño confirmados en persona.",
+      en: "Field-verified by the team (Dec 2026): prices, bulk selection and the owner's service confirmed in person.",
+    },
+    photos: [
+      {
+        url: "/img/lugares/el-azulejo.webp",
+        alt: { es: "Los anaqueles de El Azulejo: abarrotes, vinos y productos a granel", en: "Shelves at El Azulejo: groceries, wines and bulk goods" },
+      },
+      {
+        url: "/img/lugares/el-azulejo-2.webp",
+        alt: { es: "Café, chocolates y enlatados en los anaqueles de El Azulejo", en: "Coffee, chocolates and canned goods on El Azulejo shelves" },
+      },
+      {
+        url: "/img/lugares/el-azulejo-3.webp",
+        alt: { es: "Artículos para fumar y productos de mostrador en El Azulejo", en: "Smoking supplies and counter goods at El Azulejo" },
+      },
+    ],
+    lastUpdated: "2026-12-05",
   },
 ];
 
