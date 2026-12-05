@@ -179,29 +179,6 @@ const events = [
     lastUpdated: "2026-10-15",
   },
   {
-    id: "juntas-florecemos-2026",
-    title: {
-      es: "Juntas Florecemos — Encuentro de Mujeres",
-      en: "Juntas Florecemos — Women's Gathering",
-    },
-    description: {
-      es: "Encuentro entre mujeres para reconectar con la naturaleza, compartir experiencias y sanar en comunidad, desde el sagrado femenino y la sabiduría de la Tierra, en Balam-Nah, a partir de las 10:00 AM. Aportación amorosa. Trae tu tapete o yoga mat. Reservaciones al 984 184 1313.",
-      en: "A gathering of women to reconnect with nature, share experiences and heal in community, drawing on the sacred feminine and the wisdom of the Earth, at Balam-Nah, starting at 10:00 AM. Love offering. Bring a mat or yoga mat. Reservations at 984 184 1313.",
-    },
-    startAt: "2026-12-05T10:00:00-05:00",
-    venue: { placeId: "balam-nah-felipe-carrillo-puerto" },
-    category: "culture",
-    image: {
-      url: "/img/eventos/juntas-florecemos-2026.webp",
-      alt: { es: "Cartel del encuentro Juntas Florecemos", en: "Poster for the Juntas Florecemos gathering" },
-    },
-    cost: { es: "Aportación amorosa", en: "Love offering" },
-    contactNote: "Verified from the organizer's Instagram reel, Nov 2026. Reservations: 984 184 1313. Host update 2026-11-29: starts 10:00 AM; aportación amorosa (no fixed price); bring a mat or yoga mat.",
-    sourceUrl: "https://www.instagram.com/reel/DfhPR5WBXxA/",
-    status: "published",
-    lastUpdated: "2026-11-29",
-  },
-  {
     id: "festival-academico-demuestra-tu-talento-2026",
     title: {
       es: "Demuestra tu Talento — Festival Académico",
