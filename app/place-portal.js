@@ -14,6 +14,28 @@ export default function PlacePortal({
   const view = placePortal(attraction, language);
   const [linkCopied, setLinkCopied] = useState(false);
   const copyTimer = useRef(null);
+  const galleryRef = useRef(null);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [thumb, setThumb] = useState({ left: "0%", width: "100%" });
+  const syncScrollbar = () => {
+    const el = galleryRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    const width = (el.clientWidth / el.scrollWidth) * 100;
+    const max = el.scrollWidth - el.clientWidth;
+    const left = max > 0 ? (el.scrollLeft / max) * (100 - width) : 0;
+    setThumb({ left: `${left}%`, width: `${width}%` });
+  };
+  useEffect(() => syncScrollbar(), []);
+  const onGalleryScroll = () => {
+    const el = galleryRef.current;
+    if (!el || !el.clientWidth) return;
+    const next = Math.round(el.scrollLeft / el.clientWidth);
+    if (next !== slideIndex) setSlideIndex(Math.min(next, view.photos.length - 1));
+    syncScrollbar();
+  };
+  const scrollGallery = (direction) => {
+    galleryRef.current?.scrollBy({ left: direction * galleryRef.current.clientWidth, behavior: "smooth" });
+  };
   useEffect(() => () => clearTimeout(copyTimer.current), []);
   // Share affordance: copy the canonical /?lugar=<id> deep link. Opening it
   // selects and focuses the place (the map reads ?lugar= on load).
@@ -92,9 +114,8 @@ export default function PlacePortal({
             <span className={`status-badge status-badge--${view.status}`}>{view.statusLabel}</span>
           </p>
           {view.photos && (
-            // Swipeable gallery (user directive): full-width slides in a
-            // scroll-snap strip — drag or swipe sideways, each photo snaps.
-            <div className="place-portal__photos">
+            <div className="place-portal__gallery">
+              <div className="place-portal__photos" ref={galleryRef} onScroll={onGalleryScroll}>
               {view.photos.map((photo) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -106,6 +127,27 @@ export default function PlacePortal({
                   decoding="async"
                 />
               ))}
+              </div>
+              {view.photos.length > 1 && (
+                <div className="place-portal__scrollbar" aria-hidden="true">
+                  <div className="place-portal__scrollbar-thumb" style={{ left: thumb.left, width: thumb.width }} />
+                </div>
+              )}
+              {view.photos.length > 1 && (
+                <div className="place-portal__gallery-nav">
+                  <button type="button" onClick={() => scrollGallery(-1)} aria-label="Previous photo">
+                    <span className="l10n-es">‹ Anterior</span>
+                    <span className="l10n-en">‹ Previous</span>
+                  </button>
+                  <span className="place-portal__gallery-count">
+                    {slideIndex + 1} / {view.photos.length}
+                  </span>
+                  <button type="button" onClick={() => scrollGallery(1)} aria-label="Next photo">
+                    <span className="l10n-es">Siguiente ›</span>
+                    <span className="l10n-en">Next ›</span>
+                  </button>
+                </div>
+              )}
             </div>
           )}
           <div className="place-portal__share">

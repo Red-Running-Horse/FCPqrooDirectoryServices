@@ -580,19 +580,85 @@ p {
    slides in a horizontal strip — drag or swipe sideways, each photo snaps
    into place. A fixed aspect-ratio reserves space before decode (CLS);
    object-fit crops varied sources to the same box. */
+/* Gallery: swipeable strip + arrows/counter + hover-revealed overlay scrollbar */
+.place-portal__gallery {
+  position: relative;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.place-portal__gallery-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.place-portal__gallery-nav button {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--sand-deep);
+  background: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.place-portal__gallery-count {
+  color: var(--charcoal-soft);
+  font-variant-numeric: tabular-nums;
+}
+
 .place-portal__photos {
   display: flex;
   gap: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  margin: 0.5rem 0 0.75rem;
   border-radius: 8px;
-  /* flex children default to min-width: auto, which lets this strip GROW to
-     fit all slides instead of scrolling — pin it to the portal width. */
   width: 100%;
   min-width: 0;
   max-width: 100%;
+  scrollbar-width: none;
+}
+
+.place-portal__photos::-webkit-scrollbar {
+  display: none;
+}
+
+.place-portal__photo {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--sand);
+  border-radius: 8px;
+}
+
+.place-portal__scrollbar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.place-portal__gallery:hover .place-portal__scrollbar {
+  opacity: 1;
+}
+
+.place-portal__scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .place-portal__photo {
