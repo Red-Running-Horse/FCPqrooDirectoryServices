@@ -588,6 +588,11 @@ p {
   scrollbar-width: thin;
   margin: 0.5rem 0 0.75rem;
   border-radius: 8px;
+  /* flex children default to min-width: auto, which lets this strip GROW to
+     fit all slides instead of scrolling — pin it to the portal width. */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .place-portal__photo {
