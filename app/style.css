@@ -636,30 +636,8 @@ p {
   border-radius: 8px;
 }
 
-.place-portal__scrollbar {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 10px;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(0, 0, 0, 0.28);
-  opacity: 0;
-  transition: opacity 0.18s ease;
-  pointer-events: none;
-}
 
-.place-portal__gallery:hover .place-portal__scrollbar {
-  opacity: 1;
-}
 
-.place-portal__scrollbar-thumb {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.9);
-}
 
 .place-portal__photo {
   flex: 0 0 100%;

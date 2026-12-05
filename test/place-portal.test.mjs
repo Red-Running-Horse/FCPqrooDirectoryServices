@@ -429,12 +429,11 @@ test("gallery arrows and counter make the slider discoverable (user directive)",
   assert.match(source, /onGalleryScroll/, "scroll tracking keeps the counter honest");
 });
 
-test("the gallery shows a custom overlay scrollbar on hover (user directive)", () => {
+test("the gallery is buttons-only — no overlay scrollbar (user directive)", () => {
   const source = readFileSync(new URL("../app/place-portal.js", import.meta.url), "utf8");
   const css = readFileSync(new URL("../app/style.css", import.meta.url), "utf8");
-  assert.match(source, /place-portal__scrollbar/, "overlay track renders");
-  assert.match(source, /syncScrollbar/, "thumb geometry syncs from scroll");
-  assert.match(css, /\.place-portal__gallery:hover \.place-portal__scrollbar \{[^}]*opacity:\s*1/, "pops up on hover");
-  assert.match(css, /\.place-portal__scrollbar \{[^}]*opacity:\s*0/, "hidden by default");
-  assert.match(css, /pointer-events:\s*none/, "overlay never eats clicks");
+  assert.doesNotMatch(source, /place-portal__scrollbar/, "overlay markup removed");
+  assert.doesNotMatch(css, /place-portal__scrollbar/, "overlay CSS removed");
+  assert.match(source, /scrollGallery\(1\)/, "arrows remain the control");
+  assert.match(source, /onGalleryScroll/, "the counter still tracks swipes");
 });
