@@ -731,56 +731,19 @@ test("the homepage mounts the sections in order: banner, then map → ribbon ins
   assert.match(css, /border-top:\s*2px solid var\(--marigold\)/, "the marigold top rule survives the bleed");
 });
 
-test("events jump button: one slim anchor from the map's top edge to the ribbon, smooth-scrolled", () => {
+test("the events surface is consolidated: one toggle, no jump link, a loud events button (user directive)", () => {
   const map = read("../app/highway-map.js");
-  const upcoming = read("../app/upcoming-events.js");
   const css = read("../app/style.css");
-
-  // Exactly one jump affordance on the page: a real <a href="#<stable-id>">
-  // (keyboard accessible by default), rendered between the chips/legend and
-  // the map container.
-  const jump = map.match(/<a className="events-jump" href="#upcoming-events">\s*\{text\.eventsJump\}\s*<\/a>/);
-  assert.ok(jump, "anchor + target id wired through the i18n label");
-  assert.equal((map.match(/className="events-jump"/g) ?? []).length, 1, "exactly one jump anchor in the map");
-  assert.match(upcoming, /<section className="upcoming-strip" id="upcoming-events" aria-labelledby="upcoming-strip-heading">/, "ribbon owns the stable target id");
-  assert.equal((upcoming.match(/id="upcoming-events"/g) ?? []).length, 1, "target id appears once");
-
-  // Placement: below the chips/legend, at the map's top edge.
-  const legend = map.indexOf('className="legend"');
-  const anchor = map.indexOf('className="events-jump"');
-  const workspace = map.indexOf("map-container map-workspace");
-  assert.ok(legend > -1 && legend < anchor && anchor < workspace, "legend → jump → map");
-
-  // Label: bilingual, distinct from the nav link target and the ribbon heading.
-  assert.equal(UI_TEXT.es.eventsJump, "Próximos eventos ↓");
-  assert.equal(UI_TEXT.en.eventsJump, "Upcoming events ↓");
-  assert.notEqual(UI_TEXT.es.eventsJump, UI_TEXT.es.upcomingAllEvents, "not the /eventos link label");
-  assert.doesNotMatch(map, /href="\/eventos"[^>]*>\s*\{text\.eventsJump\}/, "the jump never points at /eventos");
-
-  // Behavior: CSS smooth scrolling with an instant reduced-motion fallback.
-  assert.match(css, /html\s*\{\s*scroll-behavior:\s*smooth;\s*\}/, "smooth anchor jumps");
-  assert.match(
-    css,
-    /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*html\s*\{\s*scroll-behavior:\s*auto;\s*\}\s*\}/,
-    "reduced motion gets an instant jump",
-  );
-
-  // Landing: scroll-margin-top (~40–50vh) puts the ribbon in the MIDDLE of
-  // the viewport — hero visible above, ribbon presented as a centered
-  // section. Plain href anchor + scroll-margin, no JS scroll math.
-  const marginRule = css.match(/#upcoming-events\s*\{([^}]*)\}/)?.[1];
-  assert.ok(marginRule, "ribbon target owns a scroll-margin rule");
-  const marginVh = Number(marginRule.match(/scroll-margin-top:\s*(\d+(?:\.\d+)?)vh/)?.[1]);
-  assert.ok(marginVh >= 40 && marginVh <= 50, `mid-viewport landing (${marginVh}vh)`);
-  assert.doesNotMatch(map, /className="events-jump"[^>]*onClick/, "plain href anchor — no JS scroll math on the jump");
-
-  // Visual: compact sand-outline chip — pill radius, outline border, quiet type.
-  const chip = css.match(/\.events-jump\s*\{([^}]*)\}/)?.[1];
-  assert.ok(chip, "chip rule exists");
-  assert.match(chip, /border:\s*1px solid var\(--sand-line\)/, "sand outline, not a banner");
-  assert.match(chip, /border-radius:\s*var\(--radius-chip\)/, "chip pill shape");
-  assert.match(chip, /font-size:\s*0\.85rem/, "quiet type");
-  assert.doesNotMatch(chip, /text-transform:\s*uppercase/, "not shouting");
+  assert.doesNotMatch(map, /events-jump/, "no jump anchor anywhere");
+  assert.match(map, /renderCategoryFilters\(" category-filters--list", false\)/, "list row renders without the toggle");
+  assert.equal((map.match(/category-filters__events/g) ?? []).length, 1, "one toggle");
+  const rule = css.match(/\.category-filters__events \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(rule, /font-weight:\s*700/, "bold type");
+  assert.match(rule, /border:\s*2px solid/, "heavy border");
+  assert.match(rule, /background:\s*#fef3c7/, "amber fill");
+  const pressed = css.match(/\.category-filters__events\[aria-pressed="true"\] \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(pressed, /background:\s*#b45309/, "pressed inverts to dark amber");
+  assert.match(pressed, /color:\s*#fff7ed/, "pressed text stays light");
 });
 
 test("the in-map event popup links to the event's own detail card (user directive)", () => {

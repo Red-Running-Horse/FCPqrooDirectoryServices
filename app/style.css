@@ -175,14 +175,19 @@ p {
 }
 
 .category-filters__events {
-  border-color: var(--turquoise);
-  color: var(--turquoise);
+  /* The ONE events control on the page (user directive): loud, colorful and
+     unmistakably a button. */
+  font-weight: 700;
+  border: 2px solid #92400e;
+  background: #fef3c7;
+  color: #78350f;
+  box-shadow: 0 1px 2px rgba(120, 53, 15, 0.25);
 }
 
 .category-filters__events[aria-pressed="true"] {
-  background: var(--turquoise);
-  border-color: var(--turquoise);
-  color: #fff;
+  background: #b45309;
+  color: #fff7ed;
+  border-color: #78350f;
 }
 
 .category-filters button:hover:not([aria-pressed="true"]),

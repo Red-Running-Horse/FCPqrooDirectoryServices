@@ -746,7 +746,7 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
   // for filtering before scrolling) and above the places list (in the filters
   // cluster). Both instances read the same state, so they stay in sync.
   // The list variant drops the sticky bar so the two don't fight.
-  const renderCategoryFilters = (extraClassName = "") => {
+  const renderCategoryFilters = (extraClassName = "", withEventsToggle = true) => {
     const fromListRow = extraClassName.includes("--list");
     return (
     <nav className={`category-filters${extraClassName}`} aria-label={text.filtersLabel}>
@@ -778,19 +778,21 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           {localize(label, language)}
         </button>
       ))}
-      <button
-        type="button"
-        className="category-filters__events"
-        aria-pressed={showEvents}
-        onClick={() => setShowEvents((value) => !value)}
-      >
-        <span
-          className="category-filters__icon"
-          aria-hidden="true"
-          dangerouslySetInnerHTML={{ __html: EVENT_MARKER_ICON }}
-        />
-        {text.eventsLayer}
-      </button>
+      {withEventsToggle && (
+        <button
+          type="button"
+          className="category-filters__events"
+          aria-pressed={showEvents}
+          onClick={() => setShowEvents((value) => !value)}
+        >
+          <span
+            className="category-filters__icon"
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: EVENT_MARKER_ICON }}
+          />
+          {text.eventsLayer}
+        </button>
+      )}
     </nav>
     );
   };
@@ -814,9 +816,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           </li>
         ))}
       </ul>
-      <a className="events-jump" href="#upcoming-events">
-        {text.eventsJump}
-      </a>
       {error && <p role="alert">{text.loadError}</p>}
       {renderCategoryFilters("")}
       <div className="map-container map-workspace">
@@ -877,7 +876,7 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
         <p className="hero__subheading">{text.heroSubheading}</p>
       </section>
       {children}
-      {renderCategoryFilters(" category-filters--list")}
+      {renderCategoryFilters(" category-filters--list", false)}
       <div className="map-search" role="search">
         <label className="map-search__label" htmlFor="map-search-input">
           {text.searchLabel}
