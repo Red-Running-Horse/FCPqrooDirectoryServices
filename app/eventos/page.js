@@ -10,6 +10,7 @@ import {
   entryKind,
   eventImage,
   eventJsonLd,
+  eventMarkerPosition,
   eventVenueView,
   formatEventRange,
   upcomingEvents,
@@ -59,6 +60,7 @@ function EventEntry({ event }) {
   const imageEs = eventImage(event, "es");
   const imageEn = eventImage(event, "en");
   const imageAltDiffers = imageEn && imageEn.alt !== imageEs.alt;
+  const mapLink = eventMarkerPosition(event, placesById) !== null;
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef(null);
   useEffect(() => () => clearTimeout(copyTimer.current), []);
@@ -173,6 +175,12 @@ function EventEntry({ event }) {
                 </>
               )}
             </button>
+            {mapLink && (
+              <a href={`/?evento=${event.id}`} style={{ color: "var(--link)", fontSize: "0.88rem" }}>
+                <span className="l10n-es">ver en el mapa</span>
+                <span className="l10n-en">view on map</span>
+              </a>
+            )}
           </p>
         </div>
       </details>

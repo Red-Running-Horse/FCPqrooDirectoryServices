@@ -797,3 +797,15 @@ test("the list-cluster filter row glides the results into view (user directive)"
   assert.match(source, /scrollIntoView\(\{ behavior: "smooth", block: "start" \}\)/, "glides to the places list");
   assert.match(source, /extraClassName\.includes\("--list"\)/, "only the second bar scrolls — the above-map row doesn't");
 });
+
+test("event cards link to the map and the map deep-link opens the event (user directive)", () => {
+  const page = read("../app/eventos/page.js");
+  assert.match(page, /eventMarkerPosition\(event, placesById\)/, "the card checks for a marker");
+  assert.match(page, /href=\{\`\/\?evento=\$\{event\.id\}\`\}/, "view-on-map link");
+  assert.match(page, /className="l10n-es">ver en el mapa</, "ES label");
+  assert.match(page, /className="l10n-en">view on map</, "EN label");
+  const map = read("../app/highway-map.js");
+  assert.match(map, /URLSearchParams\(window\.location\.search\)\.get\("evento"\)/, "the map reads the evento param");
+  assert.match(map, /setShowEvents\(true\)/, "events layer forced on");
+  assert.match(map, /entry\.marker\.openPopup\(\)/, "the popup opens on the deep link");
+});

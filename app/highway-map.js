@@ -612,6 +612,23 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
       };
       spreadMarkers();
       map.on("zoomend", spreadMarkers);
+
+      // Deep link (user directive): /?evento=<id> opens the map focused on
+      // that event — events layer on, view moved, popup open.
+      const eventParam = new URLSearchParams(window.location.search).get("evento");
+      if (eventParam) {
+        const entry = eventEntries.find(({ event }) => event.id === eventParam);
+        const position = entry ? eventMarkerPosition(entry.event, placesById) : null;
+        if (entry && position) {
+          if (!eventLayer.current.visible) {
+            eventGroup.addTo(map);
+            eventLayer.current.visible = true;
+          }
+          setShowEvents(true);
+          map.setView(position, Math.max(map.getZoom(), 13));
+          requestAnimationFrame(() => entry.marker.openPopup());
+        }
+      }
       const response = await fetch("/regional-highways.geojson", {
         signal: controller.signal,
       });
