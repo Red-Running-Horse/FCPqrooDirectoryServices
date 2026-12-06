@@ -235,6 +235,32 @@ const events = [
     status: "published",
     lastUpdated: "2026-12-04",
   },
+  {
+    id: "santuario-muuchimbal-solsticio-invierno-2026",
+    title: {
+      es: "Muuchxiimbal 2026 — Solsticio de Invierno («Juntos caminemos»)",
+      en: "Muuchxiimbal 2026 — Winter Solstice ('Let's Walk Together')",
+    },
+    description: {
+      es: "«Juntos caminemos» — cierre de ciclo del Año 52 de 52 en el Centro Ceremonial Muuchimbal (Jacinto Pat, entrada Dos Ojos, Tulum). Domingo 20: recepción 2:00 pm, velas y antorchas en la pirámide, cena abierta, cuencos terapéuticos y Encendido del Fuego Nuevo a las 11:11 pm. Lunes 21: bautizo maya con la abuela Mari Coba, solsticio desde el templo, temazcal del Abuelo Gabriel Mazón, danza mexica y maya, reconocimiento a quienes cumplen 52 años; cierre 6:00 pm. Entrada libre; confirma en pixansunqu.com (el botón abre WhatsApp con tu confirmación ya escrita).",
+      en: "'Let's walk together' — closing of the 52-of-52 year cycle at the Muuchimbal Ceremonial Center (Jacinto Pat, Dos Ojos entrance, Tulum). Sunday 20: 2:00 pm reception, candles and torches at the pyramid, open dinner, therapeutic bowls, and the New Fire lighting at 11:11 pm. Monday 21: Maya baptism with grandmother Mari Coba, the solstice from the temple, Grandfather Gabriel Mazón's temazcal, Mexica and Maya dance, recognition of those turning 52; 6:00 pm close. Free entry; RSVP at pixansunqu.com (the button opens WhatsApp with your confirmation pre-written).",
+    },
+    startAt: "2026-12-20",
+    endAt: "2026-12-21",
+    venue: {
+      name: { es: "Centro Ceremonial Muuchimbal, Jacinto Pat (Entrada Dos Ojos, Tulum)", en: "Muuchimbal Ceremonial Center, Jacinto Pat (Dos Ojos entrance, Tulum)" },
+    },
+    category: "culture",
+    image: {
+      url: "/img/eventos/santuario-muuchimbal-solsticio-invierno-2026.webp",
+      alt: { es: "Cartel del Santuario Muuchimbal — Solsticio de Invierno 2026", en: "Poster for Muuchimbal Sanctuary — Winter Solstice 2026" },
+    },
+    cost: { es: "Entrada libre", en: "Free admission" },
+    contactNote: "Full program confirmed from the organizer, Dec 2026. GPS: https://maps.app.goo.gl/Y2i86M2E2ut4ig1H7 — venue is near Tulum, outside the FCP map area, so no map marker. RSVP via pixansunqu.com (WhatsApp confirmation with headcount, incl. children's ages, for the kitchen). Poster phones: +52 998 114 7593.",
+    sourceUrl: "https://pixansunqu.com",
+    status: "published",
+    lastUpdated: "2026-12-06",
+  },
 ];
 
 // ---- Build-time guard: never more than MAX_PROMOTED sponsored events ----
