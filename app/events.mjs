@@ -249,6 +249,8 @@ const events = [
     endAt: "2026-12-21",
     venue: {
       name: { es: "Centro Ceremonial Muuchimbal, Jacinto Pat (Entrada Dos Ojos, Tulum)", en: "Muuchimbal Ceremonial Center, Jacinto Pat (Dos Ojos entrance, Tulum)" },
+      latitude: 20.329810088929246,
+      longitude: -87.37675800758716,
     },
     category: "culture",
     image: {
@@ -256,7 +258,7 @@ const events = [
       alt: { es: "Cartel del Santuario Muuchimbal — Solsticio de Invierno 2026", en: "Poster for Muuchimbal Sanctuary — Winter Solstice 2026" },
     },
     cost: { es: "Entrada libre", en: "Free admission" },
-    contactNote: "Full program confirmed from the organizer, Dec 2026. GPS: https://maps.app.goo.gl/Y2i86M2E2ut4ig1H7 — venue is near Tulum, outside the FCP map area, so no map marker. RSVP via pixansunqu.com (WhatsApp confirmation with headcount, incl. children's ages, for the kitchen). Poster phones: +52 998 114 7593.",
+    contactNote: "Full program confirmed from the organizer, Dec 2026. Marker placed at the organizer's GPS pin; venue is near Tulum, outside the FCP map area. RSVP via pixansunqu.com (WhatsApp confirmation with headcount, incl. children's ages, for the kitchen). Poster phones: +52 998 114 7593.",
     sourceUrl: "https://pixansunqu.com",
     status: "published",
     lastUpdated: "2026-12-06",
