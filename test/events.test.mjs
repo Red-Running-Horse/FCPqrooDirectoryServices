@@ -373,7 +373,9 @@ test("the map events layer reuses the layer-group pattern without touching the s
   assert.match(map, /upcomingEvents\(events, Date\.now\(\)\)/, "markers are filtered at runtime");
   assert.match(map, /entryKind\(event\) === "event"/, "offers never get an event marker");
   assert.match(map, /eventMarkerPosition\(event, placesById\)/);
-  assert.match(map, /aria-pressed=\{showEvents\}/);
+  assert.doesNotMatch(map, /aria-pressed=\{showEvents\}/, "the events control is a link now, not a toggle");
+  assert.match(map, /const \[showEvents, setShowEvents\] = useState\(true\)/, "events layer on by default");
+  assert.match(map, /<a className="category-filters__events" href="\/eventos">/, "the events button goes straight to /eventos");
   assert.match(map, /className="category-filters__events"/);
 
   // The category filter still owns its own group untouched…
@@ -731,19 +733,21 @@ test("the homepage mounts the sections in order: banner, then map → ribbon ins
   assert.match(css, /border-top:\s*2px solid var\(--marigold\)/, "the marigold top rule survives the bleed");
 });
 
-test("the events surface is consolidated: one toggle, no jump link, a loud events button (user directive)", () => {
+test("the events surface is consolidated: one loud link to /eventos, no jump link (user directive)", () => {
   const map = read("../app/highway-map.js");
   const css = read("../app/style.css");
   assert.doesNotMatch(map, /events-jump/, "no jump anchor anywhere");
-  assert.match(map, /renderCategoryFilters\(" category-filters--list", false\)/, "list row renders without the toggle");
-  assert.equal((map.match(/category-filters__events/g) ?? []).length, 1, "one toggle");
+  assert.match(map, /renderCategoryFilters\(" category-filters--list", false\)/, "list row renders without the control");
+  assert.equal((map.match(/category-filters__events/g) ?? []).length, 1, "one events control");
+  assert.match(map, /<a className="category-filters__events" href="\/eventos">/, "it links straight to /eventos");
+  assert.doesNotMatch(map, /aria-pressed=\{showEvents\}/, "no toggle semantics left");
+  assert.match(map, /useState\(true\)/, "events layer on by default");
   const rule = css.match(/\.category-filters__events \{([^}]*)\}/)?.[1] ?? "";
   assert.match(rule, /font-weight:\s*700/, "bold type");
   assert.match(rule, /border:\s*2px solid/, "heavy border");
   assert.match(rule, /background:\s*#fef3c7/, "amber fill");
-  const pressed = css.match(/\.category-filters__events\[aria-pressed="true"\] \{([^}]*)\}/)?.[1] ?? "";
-  assert.match(pressed, /background:\s*#b45309/, "pressed inverts to dark amber");
-  assert.match(pressed, /color:\s*#fff7ed/, "pressed text stays light");
+  const hover = css.match(/\.category-filters__events:hover[\s\S]*?\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(hover, /background:\s*#b45309/, "hover inverts to dark amber");
 });
 
 test("the in-map event popup links to the event's own detail card (user directive)", () => {

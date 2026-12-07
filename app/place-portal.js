@@ -82,9 +82,6 @@ export default function PlacePortal({
                 </a>
               )}
             </div>
-            <button type="button" className="place-portal__clear" onClick={onClear}>
-              {view.clearLabel}
-            </button>
           </div>
           <p className="place-portal__meta">
             <span className="visually-hidden">{view.categoryLabel}: </span>
