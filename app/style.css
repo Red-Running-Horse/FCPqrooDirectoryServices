@@ -399,13 +399,28 @@ p {
   white-space: nowrap;
 }
 
-.upcoming-strip__all {
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.25rem 0; /* ≥24px tall target */
-  color: var(--turquoise);
-  text-decoration: none;
+/* Screen-reader-only heading: the visible control is the button below. */
+.upcoming-strip__heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+.upcoming-strip__all {
+  /* ONE prominent button (user directive): same loud amber treatment as the
+     events toggle. */
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 2px solid #92400e;
+  background: #fef3c7;
+  color: #78350f;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(120, 53, 15, 0.25);
 }
 
 .upcoming-strip__all:hover {

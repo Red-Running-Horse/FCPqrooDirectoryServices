@@ -653,7 +653,15 @@ test("the community strip lists ALL upcoming EVENTS at runtime as date-first row
     /\.upcoming-strip__header\s*\{[^}]*justify-content:\s*space-between/s,
     "one flex row: heading left, link right",
   );
-  assert.match(css, /\.upcoming-strip__all\s*\{[^}]*padding:\s*0\.25rem 0/s, "link padded to the touch minimum");
+  // One prominent button replaces the heading + text link (user directive).
+  const all = css.match(/\.upcoming-strip__all\s*\{([^}]*)\}/s)?.[1] ?? "";
+  assert.match(all, /border:\s*2px solid/, "heavy border");
+  assert.match(all, /background:\s*#fef3c7/, "amber fill");
+  assert.match(all, /font-weight:\s*700/, "bold type");
+  assert.match(css, /\.upcoming-strip__heading\s*\{[^}]*clip:/s, "heading kept for screen readers");
+  const stripSource = read("../app/upcoming-events.js");
+  assert.match(stripSource, /className="l10n-es">Todos los eventos</, "ES button label");
+  assert.match(stripSource, /className="l10n-en">All events</, "EN button label");
 });
 
 test("eventChipDate: day + month in Cancun wall time, bilingual, year omitted, null on garbage", () => {

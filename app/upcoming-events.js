@@ -42,9 +42,12 @@ export default function UpcomingEvents() {
   return (
     <section className="upcoming-strip" id="upcoming-events" aria-labelledby="upcoming-strip-heading">
       <div className="upcoming-strip__header">
-        <h2 id="upcoming-strip-heading">{text.upcomingHeading}</h2>
+        {/* The heading stays for screen readers and section semantics; the
+            visible control is ONE prominent button (user directive). */}
+        <h2 id="upcoming-strip-heading" className="upcoming-strip__heading">{text.upcomingHeading}</h2>
         <a className="upcoming-strip__all" href="/eventos">
-          {text.upcomingAllEvents} →
+          <span className="l10n-es">Todos los eventos →</span>
+          <span className="l10n-en">All events →</span>
         </a>
       </div>
       <ul className="upcoming-strip__scroller">
