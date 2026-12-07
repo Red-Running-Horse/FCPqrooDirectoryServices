@@ -22,6 +22,7 @@ export default function sitemap() {
     page("/promociones", 0.6), // promociones
     page("/contacto", 0.5),    // contact
     page("/tours/tulum-noj-kaaj", 0.6), // Noj Kaaj tour
+    page("/servicios", 0.6), // Services directory
     ...promotedLandings,       // client landing pages (data-driven)
   ];
 }
