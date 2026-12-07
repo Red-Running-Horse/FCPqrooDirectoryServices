@@ -36,8 +36,8 @@ test("deterministic category color mapping for all canonical place categories", 
     assert.equal(categoryColor(id), hex, `categoryColor("${id}") must match expected hex`);
   }
 
-  // All 5 category colors must be distinct.
-  assert.equal(new Set(Object.values(CATEGORY_COLORS)).size, 5);
+  // All 6 category colors must be distinct.
+  assert.equal(new Set(Object.values(CATEGORY_COLORS)).size, 6);
 });
 
 test("deterministic ordering of bands follows canonical sequence from CATEGORIES", () => {
