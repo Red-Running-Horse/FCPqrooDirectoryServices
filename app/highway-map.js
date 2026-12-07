@@ -140,7 +140,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
   const container = useRef(null);
   const attractionLayer = useRef(null);
   const eventLayer = useRef(null);
-  const resetButton = useRef(null);
   const selectedCategory = useRef("all");
   const selectedSearch = useRef("");
   const selectedLanguage = useRef(DEFAULT_LANGUAGE);
@@ -343,7 +342,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
   useEffect(() => {
     document.documentElement.lang = language;
     selectedLanguage.current = language;
-    if (resetButton.current) resetButton.current.textContent = uiText(language).resetView;
     const current = attractionLayer.current;
     if (!current) return;
     for (const attraction of places) {
@@ -466,18 +464,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
       }
       map.fitBounds(FCP_VIEW_BOUNDS);
 
-      const reset = L.control({ position: "topleft" });
-      reset.onAdd = () => {
-        const wrapper = L.DomUtil.create("div", "leaflet-bar reset-view");
-        const button = L.DomUtil.create("button", "", wrapper);
-        button.type = "button";
-        button.textContent = uiText(selectedLanguage.current).resetView;
-        resetButton.current = button;
-        L.DomEvent.disableClickPropagation(wrapper);
-        L.DomEvent.on(button, "click", () => map.fitBounds(FCP_VIEW_BOUNDS));
-        return wrapper;
-      };
-      reset.addTo(map);
 
       const group = L.layerGroup().addTo(map);
       const markers = new Map();
@@ -737,7 +723,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
       controller.abort();
       attractionLayer.current = null;
       eventLayer.current = null;
-      resetButton.current = null;
       map?.remove();
     };
   }, []);
