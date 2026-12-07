@@ -24,6 +24,7 @@ test("deterministic category color mapping for all canonical place categories", 
     nature: "#47775b",
     culture: "#914e70",
     food: "#a75030",
+    shop: "#b08a2e",
     lodging: "#536c98",
     tours: "#77663d",
   };
@@ -120,7 +121,7 @@ test("single-category fallback behavior preserves solid category colors", () => 
 
 test("caps horizontal split bands to MAX_SPLIT_BANDS to prevent overly thin stripes", () => {
   assert.equal(MAX_SPLIT_BANDS, 4);
-  const allCategories = ["nature", "culture", "food", "lodging", "tours"];
+  const allCategories = ["nature", "culture", "food", "shop", "lodging", "tours"];
   const cappedBackground = categoryBandBackground(allCategories);
 
   // Must only include 4 bands (25% each)
