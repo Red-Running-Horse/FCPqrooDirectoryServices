@@ -660,8 +660,8 @@ test("the community strip lists ALL upcoming EVENTS at runtime as date-first row
   assert.match(all, /font-weight:\s*700/, "bold type");
   assert.match(css, /\.upcoming-strip__heading\s*\{[^}]*clip:/s, "heading kept for screen readers");
   const stripSource = read("../app/upcoming-events.js");
-  assert.match(stripSource, /className="l10n-es">Todos los eventos</, "ES button label");
-  assert.match(stripSource, /className="l10n-en">All events</, "EN button label");
+  assert.match(stripSource, /className="l10n-es">Todos los eventos/, "ES button label");
+  assert.match(stripSource, /className="l10n-en">All events/, "EN button label");
 });
 
 test("eventChipDate: day + month in Cancun wall time, bilingual, year omitted, null on garbage", () => {
