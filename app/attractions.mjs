@@ -1391,7 +1391,7 @@ export const attractions = [
   },
   {
     id: "el-azulejo",
-    category: "food",
+    category: "shop",
     name: { es: "El Azulejo", en: "El Azulejo" },
     description: {
       es: "Tienda de abarrotes con de todo un poco para las emergencias del hogar — y lo que la hace especial: los mejores precios del pueblo. Venden a granel café, vino y cigarros a muy buen precio, y tienen gran variedad de artículos para fumar: cigarros especializados, pipas y papeles. Busca cosas raras aquí, y platica con Martín, el dueño más amable.",

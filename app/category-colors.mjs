@@ -12,6 +12,7 @@ export const CATEGORY_COLORS = Object.freeze({
   nature: "#47775b",
   culture: "#914e70",
   food: "#a75030",
+  shop: "#b08a2e",
   lodging: "#536c98",
   tours: "#77663d",
 });

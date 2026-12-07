@@ -10,6 +10,7 @@ export const CATEGORIES = [
   { id: "nature", label: { es: "Naturaleza", en: "Nature" } },
   { id: "culture", label: { es: "Cultura", en: "Culture" } },
   { id: "food", label: { es: "Comida", en: "Food" } },
+  { id: "shop", label: { es: "Tiendas", en: "Shops" } },
   { id: "lodging", label: { es: "Hospedaje", en: "Lodging" } },
   { id: "tours", label: { es: "Tours", en: "Tours" } },
 ];
