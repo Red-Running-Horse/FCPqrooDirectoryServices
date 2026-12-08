@@ -1,11 +1,7 @@
-import services, { TRADES } from "../services.mjs";
+"use client";
 
-export const metadata = {
-  title: "Servicios — Directorio local | FCPqroo",
-  description:
-    "Gente de la Zona Maya a quien puedes contratar: transporte, plomería, electricistas, salud y más. Contacto directo, sin intermediarios. / Local people you can hire in the Zona Maya: transport, plumbing, electricians, health and more.",
-  alternates: { canonical: "/servicios" },
-};
+import services, { TRADES } from "../services.mjs";
+import { useSiteLanguage } from "../site-language";
 
 const tradeLabel = (id, language) =>
   TRADES.find((trade) => trade.id === id)?.label?.[language] ?? id;
@@ -16,7 +12,7 @@ const digits = (value) => (value ?? "").replace(/[^0-9]/g, "");
 // have a location at all — the opposite of the map. Each card leads with
 // direct contact actions; schema.org Service JSON-LD helps people find them.
 export default function Servicios() {
-  const language = "es"; // card labels stay bilingual via the CSS gate
+  const language = useSiteLanguage(); // card labels stay bilingual via the CSS gate
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -25,10 +21,10 @@ export default function Servicios() {
       position: index + 1,
       item: {
         "@type": "Service",
-        name: service.title.es,
-        description: service.description.es,
+        name: service.title[language] ?? service.title.es,
+        description: service.description[language] ?? service.description.es,
         provider: { "@type": "Person", name: "Ananías Balam May", telephone: service.phone },
-        areaServed: service.serviceArea?.es,
+        areaServed: service.serviceArea?.[language] ?? service.serviceArea?.es,
         email: service.email,
         ...(service.image ? { image: `https://fcpqroo.mx${service.image.url}` } : {}),
       },
