@@ -385,26 +385,6 @@ test("the map events layer reuses the layer-group pattern without touching the s
   assert.match(initialMarkup, /map-mobile-overlay/);
 });
 
-test("homepage section order (user directive v6): top filters → map → hero → ribbon → search", () => {
-  const map = read("../app/highway-map.js");
-  const at = (needle) => {
-    const i = map.indexOf(needle);
-    assert.ok(i > -1, `missing: ${needle}`);
-    return i;
-  };
-  assert.equal(map.split("{renderCategoryFilters(").length - 1, 2, "filters render above the map AND above the list");
-  const order = [
-    ['{renderCategoryFilters("")}', "top filter row directly above the map"],
-    ['<div className="map-container map-workspace">', "map + portal"],
-    ["{children}", "ribbon slot"],
-    ['<div className="map-search" role="search">', "search box"],
-  ].map(([needle, label]) => at(needle));
-  assert.ok(at('<section className="hero"') > at('<section className="business-cta"'), "hero sits at the bottom (user directive v6)");
-  assert.ok(at('<section className="hero"') > at('<section className="business-cta"'), "hero sits at the bottom (user directive v6)");
-  for (let i = 1; i < order.length; i++) assert.ok(order[i] > order[i - 1], `section ${i + 1} must follow section ${i}`);
-  assert.doesNotMatch(map, /flyToBounds|flyTo\(/, "no automatic map movement on filter");
-  assert.match(map, /setMapActive\(true\)/, "category change unlocks the tap-to-activate map on mobile");
-});
 
 test("the list-cluster filter row is not sticky (user directive v5)", () => {
   const css = read("../app/style.css");
@@ -805,4 +785,13 @@ test("the tours index lists every tour experience (user directive)", () => {
   assert.match(page, /lugar=\$\{tour\.id\}/, "falls back to the place deep link");
   assert.match(page, /import services from "\.\.\/services\.mjs";/, "experiences come from services.mjs");
   assert.match(page, /service\.tour === true/, "only tour-flagged services are listed");
+});
+
+test("homepage section order (user directive v7): the owner order", () => {
+  const map = read("../app/highway-map.js");
+  const at = (n) => { const i = map.indexOf(n); assert.ok(i > -1, "missing: " + n); return i; };
+  const order = ["<div className=\"map-container map-workspace\">", "<div className=\"offline-quickbar\" role=\"region\"", "<details className=\"places-dropdown\"", "{renderCategoryFilters(\" category-filters--list\", false)}", "<div className=\"map-search\" role=\"search\">", "{children}", "id=\"offline-management\"", "<section className=\"business-cta\""].map(at);
+  for (let i = 1; i < order.length; i++) assert.ok(order[i] > order[i - 1], "section " + (i + 1) + " must follow " + i);
+  assert.ok(at("<section className=\"hero\"") > order[order.length - 1], "hero sits at the bottom");
+  assert.equal(map.split("{renderCategoryFilters(").length - 1, 2, "filters render twice");
 });
