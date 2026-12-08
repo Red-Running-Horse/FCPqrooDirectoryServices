@@ -385,7 +385,7 @@ test("the map events layer reuses the layer-group pattern without touching the s
   assert.match(initialMarkup, /map-mobile-overlay/);
 });
 
-test("homepage section order (user directive v5): top filters → map → hero → ribbon → search", () => {
+test("homepage section order (user directive v6): top filters → map → hero → ribbon → search", () => {
   const map = read("../app/highway-map.js");
   const at = (needle) => {
     const i = map.indexOf(needle);
@@ -396,10 +396,10 @@ test("homepage section order (user directive v5): top filters → map → hero �
   const order = [
     ['{renderCategoryFilters("")}', "top filter row directly above the map"],
     ['<div className="map-container map-workspace">', "map + portal"],
-    ['<section className="hero"', "hero"],
     ["{children}", "ribbon slot"],
     ['<div className="map-search" role="search">', "search box"],
   ].map(([needle, label]) => at(needle));
+  assert.ok(at('<section className="hero"') > at('<section className="business-cta"'), "hero sits at the bottom (user directive v6)");
   assert.ok(at('<section className="hero"') > at('<section className="business-cta"'), "hero sits at the bottom (user directive v6)");
   for (let i = 1; i < order.length; i++) assert.ok(order[i] > order[i - 1], `section ${i + 1} must follow section ${i}`);
   assert.doesNotMatch(map, /flyToBounds|flyTo\(/, "no automatic map movement on filter");
