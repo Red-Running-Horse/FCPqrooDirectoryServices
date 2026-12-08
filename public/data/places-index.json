@@ -131,10 +131,10 @@
     "secondaryCategories": [
       "culture"
     ],
-    "latitude": 19.5837,
-    "longitude": -88.055,
-    "status": "unverified",
-    "locationAccuracy": "approximate",
+    "latitude": 19.593244588566574,
+    "longitude": -88.07482902176858,
+    "status": "verified",
+    "locationAccuracy": "exact",
     "name": {
       "es": "Estación Tren Maya Felipe Carrillo Puerto",
       "en": "Felipe Carrillo Puerto Tren Maya Station"
