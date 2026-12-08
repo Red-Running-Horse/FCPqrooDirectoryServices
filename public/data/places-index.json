@@ -128,9 +128,6 @@
   {
     "id": "estacion-tren-maya-felipe-carrillo-puerto",
     "category": "transport",
-    "secondaryCategories": [
-      "culture"
-    ],
     "latitude": 19.593244588566574,
     "longitude": -88.07482902176858,
     "status": "verified",

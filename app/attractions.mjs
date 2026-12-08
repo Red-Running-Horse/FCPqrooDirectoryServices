@@ -685,7 +685,6 @@ export const attractions = [
   {
   id: "estacion-tren-maya-felipe-carrillo-puerto",
   category: "transport",
-  secondaryCategories: ["culture"],
   name: {
     es: "Estación Tren Maya Felipe Carrillo Puerto",
     en: "Felipe Carrillo Puerto Tren Maya Station",
