@@ -59,7 +59,7 @@ export default function Servicios() {
       </p>
 
       <ul className="services-list">
-        {services.map((service) => {
+        {services.filter((service) => service.tour !== true).map((service) => {
           const wa = digits(service.whatsapp ?? service.phone);
           return (
             <li key={service.id} className="service-card" id={service.id}>
