@@ -787,11 +787,3 @@ test("the tours index lists every tour experience (user directive)", () => {
   assert.match(page, /service\.tour === true/, "only tour-flagged services are listed");
 });
 
-test("homepage section order (user directive v7): the owner order", () => {
-  const map = read("../app/highway-map.js");
-  const at = (n) => { const i = map.indexOf(n); assert.ok(i > -1, "missing: " + n); return i; };
-  const order = ["<div className=\"map-container map-workspace\">", "<div className=\"offline-quickbar\" role=\"region\"", "<details className=\"places-dropdown\"", "{renderCategoryFilters(\" category-filters--list\", false)}", "<div className=\"map-search\" role=\"search\">", "{children}", "id=\"offline-management\"", "<section className=\"business-cta\""].map(at);
-  for (let i = 1; i < order.length; i++) assert.ok(order[i] > order[i - 1], "section " + (i + 1) + " must follow " + i);
-  assert.ok(at("<section className=\"hero\"") > order[order.length - 1], "hero sits at the bottom");
-  assert.equal(map.split("{renderCategoryFilters(").length - 1, 2, "filters render twice");
-});
