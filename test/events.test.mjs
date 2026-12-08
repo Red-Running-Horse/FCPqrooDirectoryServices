@@ -788,7 +788,7 @@ test("event cards link to the map and the map deep-link opens the event (user di
 test("the legend carries the events marker and the nav links the services directory (user directive)", () => {
   const map = read("../app/highway-map.js");
   const header = read("../app/site-header.js");
-  const legend = map.match(/<ul className="legend">[\s\S]*?<\/ul>/)?.[0] ?? "";
+  const legend = map.match(/<ul className="legend"[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? "";
   assert.ok(legend.includes("EVENT_MARKER_ICON"), "legend carries the events marker icon");
   assert.ok(legend.includes("{text.eventsLayer}"), "legend carries the events label");
   assert.match(header, /\{ href: "\/servicios", label: "Servicios"/, "Servicios is in the top nav");
