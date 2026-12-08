@@ -760,7 +760,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           )}
         </div>
       </div>
-      {children}
       {renderCategoryFilters(" category-filters--list", false)}
       <div className="map-search" role="search">
         <label className="map-search__label" htmlFor="map-search-input">
@@ -870,6 +869,7 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           </ul>
         </section>
       </details>
+      {children}
       <details
         id="offline-management"
         ref={offlineDetailsRef}
