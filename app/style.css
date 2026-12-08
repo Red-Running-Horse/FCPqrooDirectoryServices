@@ -1160,18 +1160,6 @@ p {
   }
 }
 
-.road-label {
-  font: 600 12px Arial, sans-serif;
-  color: #3c3028;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0;
-  text-shadow:
-    0 0 3px #fff7e8,
-    0 0 3px #fff7e8,
-    0 0 3px #fff7e8;
-}
 
 .road-label span {
   display: inline-block;

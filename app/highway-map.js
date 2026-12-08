@@ -13,7 +13,6 @@ import { loadPlaceDetail } from "./place-data.mjs";
 import { CATEGORIES, categorySummary, filterPlaces, isVerified, listingReferences } from "./place-index.mjs";
 import PlacePortal from "./place-portal";
 import { placePopup } from "./place-portal.mjs";
-import { labelsOverlap, mergeRoadSegments, placeRoadLabel, roadLabel } from "./road-label.mjs";
 import {
   getSavedPlaceIds,
   isOfflineSupported,
@@ -31,8 +30,6 @@ import {
   MAX_ZOOM,
   MIN_ZOOM,
   TOURIST_MAP_STYLE,
-  labelTier,
-  shouldShowLabels,
 } from "./map-view.mjs";
 
 // Primary category first, then any secondary ones ("Naturaleza · Hospedaje").
@@ -633,7 +630,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
         },
       }).addTo(map);
 
-      const segments = [];
       L.geoJSON(data, {
         style: {
           color: TOURIST_MAP_STYLE.highway,
@@ -642,74 +638,8 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           lineCap: "round",
           lineJoin: "round",
         },
-        onEachFeature(feature) {
-          const name = roadLabel(feature.properties?.NOMBRE);
-          if (name && feature.geometry?.type === "LineString") {
-            segments.push({
-              name,
-              group: labelTier(feature.properties?.TIPO_VIAL),
-              coordinates: feature.geometry.coordinates,
-            });
-          }
-        },
       }).addTo(map);
 
-      const measure = document.createElement("canvas").getContext("2d");
-      measure.font = "600 12px Arial";
-      const labels = mergeRoadSegments(segments).map(({ name, group, coordinates }) => {
-        const label = document.createElement("span");
-        label.textContent = name;
-        const tooltip = L.tooltip({
-          direction: "center",
-          className: "road-label",
-          interactive: false,
-          permanent: true,
-        })
-          .setContent(label);
-        const bounds = L.latLngBounds(coordinates.map(([lng, lat]) => [lat, lng]));
-        return { name, tier: group, coordinates, bounds, tooltip, label, width: measure.measureText(name).width };
-      });
-
-      const active = new Set();
-
-      function updateLabels() {
-        const visible = new Set();
-        const zoom = map.getZoom();
-        if (shouldShowLabels(zoom)) {
-          const bounds = map.getBounds();
-          const size = map.getSize();
-          const names = new Set();
-          const placed = [];
-          for (const entry of labels) {
-            const { name, tier, coordinates, label, tooltip, width } = entry;
-            if (!shouldShowLabels(zoom, tier) || names.has(name) || !bounds.intersects(entry.bounds)) continue;
-            const placement = placeRoadLabel(
-              coordinates,
-              ([lng, lat]) => map.latLngToContainerPoint([lat, lng]),
-              width,
-              size,
-            );
-            if (!placement || placed.some((other) => labelsOverlap(placement, other))) continue;
-            placed.push(placement);
-            names.add(name);
-            label.style.transform = `rotate(${placement.angle}deg)`;
-            tooltip.setLatLng(map.containerPointToLatLng(placement.point));
-            visible.add(entry);
-          }
-        }
-
-        for (const entry of active) {
-          if (!visible.has(entry)) entry.tooltip.close();
-        }
-        for (const entry of visible) {
-          if (!active.has(entry)) entry.tooltip.openOn(map);
-        }
-        active.clear();
-        for (const entry of visible) active.add(entry);
-      }
-
-      map.on("moveend", updateLabels);
-      updateLabels();
     }
 
     initialize().catch((cause) => {
