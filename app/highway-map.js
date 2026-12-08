@@ -694,16 +694,22 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
         </button>
       ))}
       {withEventsToggle && (
-        // The ONE events control (user directive): a loud link straight to
-        // /eventos. The events layer stays on by default.
-        <a className="category-filters__events" href="/eventos">
+        // The ONE events control (user directive v2): a loud toggle for the
+        // events layer, restored as a category so events show on the map.
+        // Navigation to /eventos lives in the top nav.
+        <button
+          type="button"
+          className="category-filters__events"
+          aria-pressed={showEvents}
+          onClick={() => setShowEvents((value) => !value)}
+        >
           <span
             className="category-filters__icon"
             aria-hidden="true"
             dangerouslySetInnerHTML={{ __html: EVENT_MARKER_ICON }}
           />
           {text.eventsLayer}
-        </a>
+        </button>
       )}
     </nav>
     );

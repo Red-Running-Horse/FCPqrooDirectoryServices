@@ -276,6 +276,9 @@
   {
     "id": "selva-morena",
     "category": "lodging",
+    "secondaryCategories": [
+      "nature"
+    ],
     "latitude": 19.62743084397342,
     "longitude": -87.95014240683298,
     "status": "unverified",

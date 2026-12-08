@@ -1027,6 +1027,7 @@ export const attractions = [
     latitude: 19.62743084397342,
     longitude: -87.95014240683298,
     category: "lodging",
+    secondaryCategories: ["nature"],
     status: "unverified",
     locationAccuracy: "approximate",
     directionsUrl: null,

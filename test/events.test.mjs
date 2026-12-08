@@ -373,9 +373,8 @@ test("the map events layer reuses the layer-group pattern without touching the s
   assert.match(map, /upcomingEvents\(events, Date\.now\(\)\)/, "markers are filtered at runtime");
   assert.match(map, /entryKind\(event\) === "event"/, "offers never get an event marker");
   assert.match(map, /eventMarkerPosition\(event, placesById\)/);
-  assert.doesNotMatch(map, /aria-pressed=\{showEvents\}/, "the events control is a link now, not a toggle");
   assert.match(map, /const \[showEvents, setShowEvents\] = useState\(true\)/, "events layer on by default");
-  assert.match(map, /<a className="category-filters__events" href="\/eventos">/, "the events button goes straight to /eventos");
+  assert.match(map, /aria-pressed=\{showEvents\}/, "the events control toggles the layer (restored)");
   assert.match(map, /className="category-filters__events"/);
 
   // The category filter still owns its own group untouched…
@@ -747,9 +746,8 @@ test("the events surface is consolidated: one loud link to /eventos, no jump lin
   assert.doesNotMatch(map, /events-jump/, "no jump anchor anywhere");
   assert.match(map, /renderCategoryFilters\(" category-filters--list", false\)/, "list row renders without the control");
   assert.equal((map.match(/category-filters__events/g) ?? []).length, 1, "one events control");
-  assert.match(map, /<a className="category-filters__events" href="\/eventos">/, "it links straight to /eventos");
-  assert.doesNotMatch(map, /aria-pressed=\{showEvents\}/, "no toggle semantics left");
-  assert.match(map, /useState\(true\)/, "events layer on by default");
+  assert.match(map, /aria-pressed=\{showEvents\}/, "it toggles the events layer again");
+    assert.match(map, /useState\(true\)/, "events layer on by default");
   const rule = css.match(/\.category-filters__events \{([^}]*)\}/)?.[1] ?? "";
   assert.match(rule, /font-weight:\s*700/, "bold type");
   assert.match(rule, /border:\s*2px solid/, "heavy border");
@@ -792,6 +790,7 @@ test("the legend carries the events marker and the nav links the services direct
   assert.ok(legend.includes("EVENT_MARKER_ICON"), "legend carries the events marker icon");
   assert.ok(legend.includes("{text.eventsLayer}"), "legend carries the events label");
   assert.match(header, /\{ href: "\/servicios", label: "Servicios"/, "Servicios is in the top nav");
+  assert.match(header, /\{ href: "\/tours", label: "Tours"/, "Tours is in the top nav");
   assert.doesNotMatch(header, /sugerir-evento/, "the unlisted page stays unlisted");
 });
 
@@ -800,4 +799,12 @@ test("the servicios page follows the language toggle (user directive)", () => {
   assert.match(page, /useSiteLanguage\(\)/, "the page reads the site language");
   assert.doesNotMatch(page, /const language = "es";/, "no Spanish-locked language fallback");
   assert.match(page, /service\.title\[language\]/, "JSON-LD follows the toggle too");
+});
+
+test("the tours index lists every tour experience (user directive)", () => {
+  const page = read("../app/tours/page.js");
+  assert.match(page, /import \{ attractions \} from "\.\.\/attractions\.mjs";/, "data-driven from the directory");
+  assert.match(page, /place\.category === "tours"/, "primary tours included");
+  assert.match(page, /secondaryCategories \?\? \[\]\)\.includes\("tours"\)/, "secondary tours included");
+  assert.match(page, /tourPage\?\.url \?\? `\(\/\?lugar=\$\{tour\.id\}`/, "links to the tour page or the map");
 });
