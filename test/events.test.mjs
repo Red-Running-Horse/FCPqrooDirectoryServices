@@ -783,15 +783,9 @@ test("event cards link to the map and the map deep-link opens the event (user di
   assert.match(map, /entry\.marker\.openPopup\(\)/, "the popup opens on the deep link");
 });
 
-test("the legend carries the events marker and the nav links the services directory (user directive)", () => {
+test("the map legend stays removed — the chips are the only category index (user directive)", () => {
   const map = read("../app/highway-map.js");
-  const header = read("../app/site-header.js");
-  const legend = map.match(/<ul className="legend"[^>]*>[\s\S]*?<\/ul>/)?.[0] ?? "";
-  assert.ok(legend.includes("EVENT_MARKER_ICON"), "legend carries the events marker icon");
-  assert.ok(legend.includes("{text.eventsLayer}"), "legend carries the events label");
-  assert.match(header, /\{ href: "\/servicios", label: "Servicios"/, "Servicios is in the top nav");
-  assert.match(header, /\{ href: "\/tours", label: "Tours"/, "Tours is in the top nav");
-  assert.doesNotMatch(header, /sugerir-evento/, "the unlisted page stays unlisted");
+  assert.doesNotMatch(map, /className="legend"/, "no legend row on the map");
 });
 
 test("the servicios page follows the language toggle (user directive)", () => {

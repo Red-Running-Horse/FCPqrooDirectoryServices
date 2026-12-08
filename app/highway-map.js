@@ -718,30 +718,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
   return (
     <>
 
-      <ul className="legend" aria-label={text.legendCategories}>
-        <li>
-          <span className="swatch" aria-hidden="true" />
-          {text.legendRoad}
-        </li>
-        {CATEGORIES.filter(({ id }) => id !== "all").map(({ id, label }) => (
-          <li key={id}>
-            <span
-              className={`legend__icon legend__icon--${id}`}
-              aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: categoryIconSvg(id, { size: 16, className: "category-icon" }) }}
-            />
-            {localize(label, language)}
-          </li>
-        ))}
-        <li>
-          <span
-            className="legend__icon"
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: EVENT_MARKER_ICON }}
-          />
-          {text.eventsLayer}
-        </li>
-      </ul>
       {error && <p role="alert">{text.loadError}</p>}
       {renderCategoryFilters("")}
       <div className="map-container map-workspace">
