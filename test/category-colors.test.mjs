@@ -25,6 +25,8 @@ test("deterministic category color mapping for all canonical place categories", 
     culture: "#914e70",
     food: "#a75030",
     shop: "#b08a2e",
+    agua: "#3d8a96",
+    hielo: "#8fc1d4",
     lodging: "#536c98",
     tours: "#77663d",
   };
@@ -37,7 +39,7 @@ test("deterministic category color mapping for all canonical place categories", 
   }
 
   // All 6 category colors must be distinct.
-  assert.equal(new Set(Object.values(CATEGORY_COLORS)).size, 6);
+  assert.equal(new Set(Object.values(CATEGORY_COLORS)).size, 8);
 });
 
 test("deterministic ordering of bands follows canonical sequence from CATEGORIES", () => {
@@ -121,7 +123,7 @@ test("single-category fallback behavior preserves solid category colors", () => 
 
 test("caps horizontal split bands to MAX_SPLIT_BANDS to prevent overly thin stripes", () => {
   assert.equal(MAX_SPLIT_BANDS, 4);
-  const allCategories = ["nature", "culture", "food", "shop", "lodging", "tours"];
+  const allCategories = ["nature", "culture", "food", "shop", "agua", "hielo", "lodging", "tours"];
   const cappedBackground = categoryBandBackground(allCategories);
 
   // Must only include 4 bands (25% each)

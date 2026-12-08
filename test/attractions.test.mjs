@@ -416,7 +416,7 @@ test("directions are only offered for verified destinations", () => {
 });
 
 test("categories filter locally (empty categories allowed) and All restores every attraction", () => {
-  assert.deepEqual(CATEGORIES.map(({ id }) => id), ["all", "nature", "culture", "food", "shop", "lodging", "tours"]);
+  assert.deepEqual(CATEGORIES.map(({ id }) => id), ["all", "nature", "culture", "food", "shop", "agua", "hielo", "lodging", "tours"]);
   for (const { id, label } of CATEGORIES) {
     assert.ok(label.es && label.en, `${id} bilingüe`);
     const filtered = filterAttractions(id);
