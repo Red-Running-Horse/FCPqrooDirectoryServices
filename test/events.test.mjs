@@ -794,3 +794,10 @@ test("the legend carries the events marker and the nav links the services direct
   assert.match(header, /\{ href: "\/servicios", label: "Servicios"/, "Servicios is in the top nav");
   assert.doesNotMatch(header, /sugerir-evento/, "the unlisted page stays unlisted");
 });
+
+test("the servicios page follows the language toggle (user directive)", () => {
+  const page = read("../app/servicios/page.js");
+  assert.match(page, /useSiteLanguage\(\)/, "the page reads the site language");
+  assert.doesNotMatch(page, /const language = "es";/, "no Spanish-locked language fallback");
+  assert.match(page, /service\.title\[language\]/, "JSON-LD follows the toggle too");
+});
