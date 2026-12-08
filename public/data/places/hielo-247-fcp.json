@@ -1,0 +1,18 @@
+{
+  "id": "hielo-247-fcp",
+  "description": {
+    "es": "Venta de hielo y agua a toda hora: hielo 1 kg $5, 5 kg $25, 10 kg $50; agua 1 galón $10, medio galón $5.",
+    "en": "Ice and water around the clock: ice 1 kg MX$5, 5 kg MX$25, 10 kg MX$50; water 1 gallon MX$10, half gallon MX$5."
+  },
+  "directionsUrl": null,
+  "hoursDisplay": {
+    "es": "24/7",
+    "en": "24/7"
+  },
+  "verificationNote": {
+    "es": "Datos de la ficha de Google Maps y lista de precios del local (dic 2026), sin verificación en campo.",
+    "en": "Details from the Google Maps listing and the shop's price list (Dec 2026), not field-verified."
+  },
+  "contactNote": "Sells BOTH ice and water at one location (photo set in FCP_events_places/HEILO24h/ pending upload).",
+  "lastUpdated": "2026-12-07"
+}

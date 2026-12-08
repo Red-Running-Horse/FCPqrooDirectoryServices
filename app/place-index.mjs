@@ -11,6 +11,8 @@ export const CATEGORIES = [
   { id: "culture", label: { es: "Cultura", en: "Culture" } },
   { id: "food", label: { es: "Comida", en: "Food" } },
   { id: "shop", label: { es: "Tiendas", en: "Shops" } },
+  { id: "agua", label: { es: "Agua", en: "Water" } },
+  { id: "hielo", label: { es: "Hielo", en: "Ice" } },
   { id: "lodging", label: { es: "Hospedaje", en: "Lodging" } },
   { id: "tours", label: { es: "Tours", en: "Tours" } },
 ];

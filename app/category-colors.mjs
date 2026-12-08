@@ -13,6 +13,8 @@ export const CATEGORY_COLORS = Object.freeze({
   culture: "#914e70",
   food: "#a75030",
   shop: "#b08a2e",
+  agua: "#3d8a96",
+  hielo: "#8fc1d4",
   lodging: "#536c98",
   tours: "#77663d",
 });

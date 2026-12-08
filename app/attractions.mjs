@@ -1423,6 +1423,68 @@ export const attractions = [
     ],
     lastUpdated: "2026-12-05",
   },
+  {
+    id: "hielo-247-fcp",
+    category: "hielo",
+    secondaryCategories: ["agua"],
+    name: { es: "HIELO 24/7 (hielo y agua)", en: "ICE 24/7 (ice & water)" },
+    description: {
+      es: "Venta de hielo y agua a toda hora: hielo 1 kg $5, 5 kg $25, 10 kg $50; agua 1 galón $10, medio galón $5.",
+      en: "Ice and water around the clock: ice 1 kg MX$5, 5 kg MX$25, 10 kg MX$50; water 1 gallon MX$10, half gallon MX$5.",
+    },
+    latitude: 19.58586800718659,
+    longitude: -88.05227861840314,
+    status: "unverified",
+    locationAccuracy: "approximate",
+    directionsUrl: null,
+    hoursDisplay: { es: "24/7", en: "24/7" },
+    verificationNote: {
+      es: "Datos de la ficha de Google Maps y lista de precios del local (dic 2026), sin verificación en campo.",
+      en: "Details from the Google Maps listing and the shop's price list (Dec 2026), not field-verified.",
+    },
+    contactNote: "Sells BOTH ice and water at one location (photo set in FCP_events_places/HEILO24h/ pending upload).",
+    lastUpdated: "2026-12-07",
+  },
+  {
+    id: "agua-purificada-kuma",
+    category: "agua",
+    name: { es: "Agua Purificada Kuma", en: "Agua Purificada Kuma" },
+    description: {
+      es: "Estación de agua purificada para garrafones.",
+      en: "Purified water station for jug refills.",
+    },
+    latitude: 19.57987978037439,
+    longitude: -88.0429225591769,
+    status: "verified",
+    locationAccuracy: "exact",
+    directionsUrl: "https://maps.app.goo.gl/VcQqD6UKjBzoZunTA",
+    verificationNote: {
+      es: "Verificado en campo por el equipo (dic 2026): funciona, pero la máquina se queda con las monedas — lleva cambio exacto.",
+      en: "Field-verified by the team (Dec 2026): it works, but the machine eats coins — bring exact change.",
+    },
+    contactNote: "Not recommended as first choice (coin mechanism); photo Agua_Purificada_Kuma.png pending upload.",
+    lastUpdated: "2026-12-07",
+  },
+  {
+    id: "agua-purificada-san-francisco",
+    category: "agua",
+    name: { es: "Agua Purificada San Francisco", en: "Agua Purificada San Francisco" },
+    description: {
+      es: "Estación de agua purificada para garrafones — la opción recomendada del centro.",
+      en: "Purified water station for jug refills — the recommended option downtown.",
+    },
+    latitude: 19.574878844086726,
+    longitude: -88.04640521362064,
+    status: "verified",
+    locationAccuracy: "exact",
+    directionsUrl: "https://maps.app.goo.gl/ExqbjmNWYcLGscQc7",
+    verificationNote: {
+      es: "Verificado en campo por el equipo (dic 2026): funcionando y recomendado sobre Kuma.",
+      en: "Field-verified by the team (Dec 2026): operating and recommended over Kuma.",
+    },
+    contactNote: "Photo Agua_Purificada_San_Francisco.png pending upload.",
+    lastUpdated: "2026-12-07",
+  },
 ];
 
 export function filterAttractions(category, query = "") {

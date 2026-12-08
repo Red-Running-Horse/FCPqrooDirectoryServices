@@ -444,5 +444,44 @@
       "es": "El Azulejo",
       "en": "El Azulejo"
     }
+  },
+  {
+    "id": "hielo-247-fcp",
+    "category": "hielo",
+    "secondaryCategories": [
+      "agua"
+    ],
+    "latitude": 19.58586800718659,
+    "longitude": -88.05227861840314,
+    "status": "unverified",
+    "locationAccuracy": "approximate",
+    "name": {
+      "es": "HIELO 24/7 (hielo y agua)",
+      "en": "ICE 24/7 (ice & water)"
+    }
+  },
+  {
+    "id": "agua-purificada-kuma",
+    "category": "agua",
+    "latitude": 19.57987978037439,
+    "longitude": -88.0429225591769,
+    "status": "verified",
+    "locationAccuracy": "exact",
+    "name": {
+      "es": "Agua Purificada Kuma",
+      "en": "Agua Purificada Kuma"
+    }
+  },
+  {
+    "id": "agua-purificada-san-francisco",
+    "category": "agua",
+    "latitude": 19.574878844086726,
+    "longitude": -88.04640521362064,
+    "status": "verified",
+    "locationAccuracy": "exact",
+    "name": {
+      "es": "Agua Purificada San Francisco",
+      "en": "Agua Purificada San Francisco"
+    }
   }
 ]

@@ -1,0 +1,14 @@
+{
+  "id": "agua-purificada-kuma",
+  "description": {
+    "es": "Estación de agua purificada para garrafones.",
+    "en": "Purified water station for jug refills."
+  },
+  "directionsUrl": "https://maps.app.goo.gl/VcQqD6UKjBzoZunTA",
+  "verificationNote": {
+    "es": "Verificado en campo por el equipo (dic 2026): funciona, pero la máquina se queda con las monedas — lleva cambio exacto.",
+    "en": "Field-verified by the team (Dec 2026): it works, but the machine eats coins — bring exact change."
+  },
+  "contactNote": "Not recommended as first choice (coin mechanism); photo Agua_Purificada_Kuma.png pending upload.",
+  "lastUpdated": "2026-12-07"
+}

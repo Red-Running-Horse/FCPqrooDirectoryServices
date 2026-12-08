@@ -13,6 +13,8 @@ const ICON_PATHS = {
   food: '<path d="M4 11h14a7 7 0 0 1-7 7 7 7 0 0 1-7-7z"/><path d="M3 20h16"/><path d="M20 4v10"/><path d="M20 4c1.2 0 2 1 2 2.5S21.2 9 20 9"/>',
   // Storefront with an awning and a door — for shops and stalls (El Azulejo).
   shop: '<path d="M4 9l1.2-4h13.6L20 9"/><path d="M4 9v11h16V9"/><path d="M4 9a2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.2 0"/><path d="M10 20v-5h4v5"/>',
+  agua: '<path d="M12 3c3.5 4.5 6 8 6 10.5a6 6 0 0 1-12 0C6 11 8.5 7.5 12 3z"/>',
+  hielo: '<path d="M12 3v18M5.5 6.5l13 11M18.5 6.5l-13 11M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/>',
   // House with a bed inside.
   lodging:
     '<path d="M4 11 12 4l8 7"/><path d="M6 10.5V20h12v-9.5"/><path d="M9 17v-3h6v3"/><path d="M9 17h6"/>',
