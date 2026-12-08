@@ -789,25 +789,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           </div>
         </div>
       </div>
-      <div className="offline-quickbar" role="region" aria-label={text.offlineHeading}>
-        <div className="offline-quickbar__content">
-          <div className="offline-quickbar__status" role="status" aria-live="polite">
-            <span
-              className={`offline-quickbar__dot offline-quickbar__dot--${offlineStatus}`}
-              aria-hidden="true"
-            />
-            <span className="offline-quickbar__text">{offlineStatusLabel()}</span>
-          </div>
-          <div className="offline-quickbar__actions">
-            {offlineStatus === "unsupported" ? null : offlineStatus === "idle" || offlineStatus === "failed" ? (
-              <button
-                type="button"
-                className="offline-quickbar__btn offline-quickbar__btn--primary"
-                onClick={handleSaveSharedMap}
-              >
-                {text.offlineSaveMap}
-              </button>
-            ) : offlineStatus === "ready" ? (
       <details className="places-dropdown" open={category !== "all"}>
         <summary>
           <span>{language === "en" ? "Places on the map" : "Lugares en el mapa"}</span>
@@ -869,6 +850,25 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           {noResults ? text.searchEmpty : ""}
         </p>
       </div>
+      <div className="offline-quickbar" role="region" aria-label={text.offlineHeading}>
+        <div className="offline-quickbar__content">
+          <div className="offline-quickbar__status" role="status" aria-live="polite">
+            <span
+              className={`offline-quickbar__dot offline-quickbar__dot--${offlineStatus}`}
+              aria-hidden="true"
+            />
+            <span className="offline-quickbar__text">{offlineStatusLabel()}</span>
+          </div>
+          <div className="offline-quickbar__actions">
+            {offlineStatus === "unsupported" ? null : offlineStatus === "idle" || offlineStatus === "failed" ? (
+              <button
+                type="button"
+                className="offline-quickbar__btn offline-quickbar__btn--primary"
+                onClick={handleSaveSharedMap}
+              >
+                {text.offlineSaveMap}
+              </button>
+            ) : offlineStatus === "ready" ? (
       {children}
       <details
         id="offline-management"
