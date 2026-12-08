@@ -189,6 +189,7 @@ const events = [
       en: "Open call to the CBTis 72 student community: an academic festival to test knowledge, build skills and showcase talent across the different fields of learning. Ask your teachers and academies for the participating disciplines, requirements and preparation process (call for the 2027 Academic Festival).",
     },
     startAt: "2026-12-08",
+    endAt: "2026-12-08",
     venue: {
       name: { es: "CBTis 72, Felipe Carrillo Puerto", en: "CBTis 72, Felipe Carrillo Puerto" },
       latitude: 19.57631580721072,
