@@ -760,23 +760,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           )}
         </div>
       </div>
-      <section className="hero" aria-label={text.heading}>
-        <p className="hero__eyebrow">{text.heroEyebrow}</p>
-        <h1 className="hero__wordmark">
-          <span className="hero__wordmark-visual" aria-hidden="true">
-            <img
-              className="hero__letters"
-              src="/img/fcp-letters.webp"
-              alt=""
-              width={1920}
-              height={728}
-              decoding="async"
-            />
-          </span>
-          <span className="visually-hidden">{text.heading}</span>
-        </h1>
-        <p className="hero__subheading">{text.heroSubheading}</p>
-      </section>
       {children}
       {renderCategoryFilters(" category-filters--list", false)}
       <div className="map-search" role="search">
@@ -1017,6 +1000,24 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
         <p id="business-cta-message" className="business-cta__message" role="status">
           {ctaMessage === "learn" && text.ctaLearnMessage}
         </p>
+      </section>
+
+      <section className="hero" aria-label={text.heading}>
+        <p className="hero__eyebrow">{text.heroEyebrow}</p>
+        <h1 className="hero__wordmark">
+          <span className="hero__wordmark-visual" aria-hidden="true">
+            <img
+              className="hero__letters"
+              src="/img/fcp-letters.webp"
+              alt=""
+              width={1920}
+              height={728}
+              decoding="async"
+            />
+          </span>
+          <span className="visually-hidden">{text.heading}</span>
+        </h1>
+        <p className="hero__subheading">{text.heroSubheading}</p>
       </section>
     </>
   );

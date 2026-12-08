@@ -684,7 +684,7 @@ export const attractions = [
   },
   {
   id: "estacion-tren-maya-felipe-carrillo-puerto",
-  category: "tours",
+  category: "transport",
   secondaryCategories: ["culture"],
   name: {
     es: "Estación Tren Maya Felipe Carrillo Puerto",
@@ -718,7 +718,7 @@ export const attractions = [
 },
 {
   id: "terminal-ado-felipe-carrillo-puerto",
-  category: "tours",
+  category: "transport",
   name: {
     es: "Terminal ADO Felipe Carrillo Puerto",
     en: "Felipe Carrillo Puerto ADO Terminal",

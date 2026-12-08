@@ -400,6 +400,7 @@ test("homepage section order (user directive v5): top filters → map → hero �
     ["{children}", "ribbon slot"],
     ['<div className="map-search" role="search">', "search box"],
   ].map(([needle, label]) => at(needle));
+  assert.ok(at('<section className="hero"') > at('<section className="business-cta"'), "hero sits at the bottom (user directive v6)");
   for (let i = 1; i < order.length; i++) assert.ok(order[i] > order[i - 1], `section ${i + 1} must follow section ${i}`);
   assert.doesNotMatch(map, /flyToBounds|flyTo\(/, "no automatic map movement on filter");
   assert.match(map, /setMapActive\(true\)/, "category change unlocks the tap-to-activate map on mobile");

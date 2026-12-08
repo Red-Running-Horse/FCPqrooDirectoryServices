@@ -127,7 +127,7 @@
   },
   {
     "id": "estacion-tren-maya-felipe-carrillo-puerto",
-    "category": "tours",
+    "category": "transport",
     "secondaryCategories": [
       "culture"
     ],
@@ -142,7 +142,7 @@
   },
   {
     "id": "terminal-ado-felipe-carrillo-puerto",
-    "category": "tours",
+    "category": "transport",
     "latitude": 19.578314560261095,
     "longitude": -88.0464839591432,
     "status": "unverified",
