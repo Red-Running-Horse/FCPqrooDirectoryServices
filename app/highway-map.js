@@ -760,25 +760,6 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           )}
         </div>
       </div>
-      {renderCategoryFilters(" category-filters--list", false)}
-      <div className="map-search" role="search">
-        <label className="map-search__label" htmlFor="map-search-input">
-          {text.searchLabel}
-        </label>
-        <input
-          id="map-search-input"
-          className="map-search__input"
-          type="search"
-          value={search}
-          placeholder={text.searchPlaceholder}
-          autoComplete="off"
-          aria-describedby="map-search-empty"
-          onChange={(event) => applyFilters(category, event.target.value)}
-        />
-        <p id="map-search-empty" className="map-search__empty" role="status">
-          {noResults ? text.searchEmpty : ""}
-        </p>
-      </div>
       <div className="offline-quickbar" role="region" aria-label={text.offlineHeading}>
         <div className="offline-quickbar__content">
           <div className="offline-quickbar__status" role="status" aria-live="polite">
@@ -869,6 +850,25 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
           </ul>
         </section>
       </details>
+      {renderCategoryFilters(" category-filters--list", false)}
+      <div className="map-search" role="search">
+        <label className="map-search__label" htmlFor="map-search-input">
+          {text.searchLabel}
+        </label>
+        <input
+          id="map-search-input"
+          className="map-search__input"
+          type="search"
+          value={search}
+          placeholder={text.searchPlaceholder}
+          autoComplete="off"
+          aria-describedby="map-search-empty"
+          onChange={(event) => applyFilters(category, event.target.value)}
+        />
+        <p id="map-search-empty" className="map-search__empty" role="status">
+          {noResults ? text.searchEmpty : ""}
+        </p>
+      </div>
       {children}
       <details
         id="offline-management"
