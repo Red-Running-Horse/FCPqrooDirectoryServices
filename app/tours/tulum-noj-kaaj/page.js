@@ -4,7 +4,7 @@ import L10n from "../../l10n.js";
 export const metadata = {
   title: "Noj Kaaj — Ruta de la Resistencia",
   description:
-    "Caminata histórica de 5 estaciones por Felipe Carrillo Puerto: comida tradicional maya, arte, música y testimonios. $3,500 MXN por 2 personas. / Five-station historical walking tour in Felipe Carrillo Puerto.",
+    "Caminata histórica de 5 estaciones por Felipe Carrillo Puerto: comida tradicional maya, arte, música y testimonios. / Five-station historical walking tour in Felipe Carrillo Puerto.",
 };
 
 const h1 = { fontFamily: "var(--font-heading)", fontSize: "1.7rem", margin: "1rem 0 0.25rem" };
@@ -91,9 +91,9 @@ export default function NojKaajTour() {
 
       <div style={infoBox}>
         <p style={{ margin: "0.2rem 0", fontSize: "1.05rem" }}>
-          💲 <strong>
-            <span className="l10n-es">$3,500 MXN — paquete para 2 personas</span>
-            <span className="l10n-en">$3,500 MXN — package for 2 people</span>
+          🤝 <strong>
+            <span className="l10n-es">Contacta al organizador</span>
+            <span className="l10n-en">Contact the organizer</span>
           </strong>
         </p>
         <p style={{ margin: "0.2rem 0" }}>
