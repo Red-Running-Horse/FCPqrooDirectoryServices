@@ -9,6 +9,15 @@
     "es": "Verificado en campo por el equipo (dic 2026): funciona, pero la máquina se queda con las monedas — lleva cambio exacto.",
     "en": "Field-verified by the team (Dec 2026): it works, but the machine eats coins — bring exact change."
   },
-  "contactNote": "Not recommended as first choice (coin mechanism); photo Agua_Purificada_Kuma.png pending upload.",
+  "photos": [
+    {
+      "url": "/img/lugares/agua-purificada-kuma.webp",
+      "alt": {
+        "es": "Estación nocturna de Agua Purificada Kuma (24 horas)",
+        "en": "The Kuma purified-water station at night (24 hours)"
+      }
+    }
+  ],
+  "contactNote": "Not recommended as first choice (coin mechanism); photo uploaded Dec 2026 (station signage reads 24 hrs).",
   "lastUpdated": "2026-12-07"
 }

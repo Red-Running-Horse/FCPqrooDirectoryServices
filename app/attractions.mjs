@@ -1442,7 +1442,17 @@ export const attractions = [
       es: "Datos de la ficha de Google Maps y lista de precios del local (dic 2026), sin verificación en campo.",
       en: "Details from the Google Maps listing and the shop's price list (Dec 2026), not field-verified.",
     },
-    contactNote: "Sells BOTH ice and water at one location (photo set in FCP_events_places/HEILO24h/ pending upload).",
+    photos: [
+      {
+        url: "/img/lugares/hielo-247-fcp.webp",
+        alt: { es: "Fachada de HIELO 24/7 con el dueño y un cliente", en: "The HIELO 24/7 storefront with the owner and a customer" },
+      },
+      {
+        url: "/img/lugares/hielo-247-fcp-2.webp",
+        alt: { es: "Bolsas de hielo de 5 kg en el congelador", en: "5 kg bags of ice in the freezer" },
+      },
+    ],
+    contactNote: "Sells BOTH ice and water at one location; photos uploaded Dec 2026.",
     lastUpdated: "2026-12-07",
   },
   {
@@ -1462,7 +1472,13 @@ export const attractions = [
       es: "Verificado en campo por el equipo (dic 2026): funciona, pero la máquina se queda con las monedas — lleva cambio exacto.",
       en: "Field-verified by the team (Dec 2026): it works, but the machine eats coins — bring exact change.",
     },
-    contactNote: "Not recommended as first choice (coin mechanism); photo Agua_Purificada_Kuma.png pending upload.",
+    photos: [
+      {
+        url: "/img/lugares/agua-purificada-kuma.webp",
+        alt: { es: "Estación nocturna de Agua Purificada Kuma (24 horas)", en: "The Kuma purified-water station at night (24 hours)" },
+      },
+    ],
+    contactNote: "Not recommended as first choice (coin mechanism); photo uploaded Dec 2026 (station signage reads 24 hrs).",
     lastUpdated: "2026-12-07",
   },
   {
@@ -1482,7 +1498,13 @@ export const attractions = [
       es: "Verificado en campo por el equipo (dic 2026): funcionando y recomendado sobre Kuma.",
       en: "Field-verified by the team (Dec 2026): operating and recommended over Kuma.",
     },
-    contactNote: "Photo Agua_Purificada_San_Francisco.png pending upload.",
+    photos: [
+      {
+        url: "/img/lugares/agua-purificada-san-francisco.webp",
+        alt: { es: "Fachada de la estación Agua Purificada San Francisco", en: "The Agua Purificada San Francisco storefront" },
+      },
+    ],
+    contactNote: "Photo uploaded Dec 2026, cropped to the marked storefront; a clean daylight reshoot would improve it.",
     lastUpdated: "2026-12-07",
   },
 ];

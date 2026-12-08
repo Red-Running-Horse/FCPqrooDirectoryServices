@@ -13,6 +13,22 @@
     "es": "Datos de la ficha de Google Maps y lista de precios del local (dic 2026), sin verificación en campo.",
     "en": "Details from the Google Maps listing and the shop's price list (Dec 2026), not field-verified."
   },
-  "contactNote": "Sells BOTH ice and water at one location (photo set in FCP_events_places/HEILO24h/ pending upload).",
+  "photos": [
+    {
+      "url": "/img/lugares/hielo-247-fcp.webp",
+      "alt": {
+        "es": "Fachada de HIELO 24/7 con el dueño y un cliente",
+        "en": "The HIELO 24/7 storefront with the owner and a customer"
+      }
+    },
+    {
+      "url": "/img/lugares/hielo-247-fcp-2.webp",
+      "alt": {
+        "es": "Bolsas de hielo de 5 kg en el congelador",
+        "en": "5 kg bags of ice in the freezer"
+      }
+    }
+  ],
+  "contactNote": "Sells BOTH ice and water at one location; photos uploaded Dec 2026.",
   "lastUpdated": "2026-12-07"
 }

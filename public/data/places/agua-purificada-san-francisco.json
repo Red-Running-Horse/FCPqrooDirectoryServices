@@ -9,6 +9,15 @@
     "es": "Verificado en campo por el equipo (dic 2026): funcionando y recomendado sobre Kuma.",
     "en": "Field-verified by the team (Dec 2026): operating and recommended over Kuma."
   },
-  "contactNote": "Photo Agua_Purificada_San_Francisco.png pending upload.",
+  "photos": [
+    {
+      "url": "/img/lugares/agua-purificada-san-francisco.webp",
+      "alt": {
+        "es": "Fachada de la estación Agua Purificada San Francisco",
+        "en": "The Agua Purificada San Francisco storefront"
+      }
+    }
+  ],
+  "contactNote": "Photo uploaded Dec 2026, cropped to the marked storefront; a clean daylight reshoot would improve it.",
   "lastUpdated": "2026-12-07"
 }
