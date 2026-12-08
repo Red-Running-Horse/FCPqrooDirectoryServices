@@ -13,6 +13,7 @@ export const CATEGORIES = [
   { id: "shop", label: { es: "Tiendas", en: "Shops" } },
   { id: "agua", label: { es: "Agua", en: "Water" } },
   { id: "hielo", label: { es: "Hielo", en: "Ice" } },
+  { id: "transport", label: { es: "Transporte", en: "Transport" } },
   { id: "lodging", label: { es: "Hospedaje", en: "Lodging" } },
   { id: "tours", label: { es: "Tours", en: "Tours" } },
 ];
