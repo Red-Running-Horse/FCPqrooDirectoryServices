@@ -797,6 +797,14 @@ export default function HighwayMap({ placesIndex, events = [], children }) {
             {localize(label, language)}
           </li>
         ))}
+        <li>
+          <span
+            className="legend__icon"
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: EVENT_MARKER_ICON }}
+          />
+          {text.eventsLayer}
+        </li>
       </ul>
       {error && <p role="alert">{text.loadError}</p>}
       {renderCategoryFilters("")}

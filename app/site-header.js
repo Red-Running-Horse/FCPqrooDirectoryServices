@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/", label: "Mapa", match: (p) => p === "/" },
   { href: "/guia", label: "Guía", match: (p) => p.startsWith("/guia") },
   { href: "/eventos", label: "Eventos", match: (p) => p.startsWith("/eventos") },
+ { href: "/servicios", label: "Servicios", match: (p) => p.startsWith("/servicios") },
   {
     href: "https://radios.inpi.gob.mx:8080/xepet",
     label: "Radio XEPET",

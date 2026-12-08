@@ -784,3 +784,11 @@ test("event cards link to the map and the map deep-link opens the event (user di
   assert.match(map, /setShowEvents\(true\)/, "events layer forced on");
   assert.match(map, /entry\.marker\.openPopup\(\)/, "the popup opens on the deep link");
 });
+
+test("the legend carries the events marker and the nav links the services directory (user directive)", () => {
+  const map = read("../app/highway-map.js");
+  const header = read("../app/site-header.js");
+  assert.match(map, /EVENT_MARKER_ICON\}\s*\/>\s*\}\}\s*\{text\.eventsLayer\}[\s\S]*?<\/ul>/, "legend ends with the events marker entry");
+  assert.match(header, /\{ href: "\/servicios", label: "Servicios"/, "Servicios is in the top nav");
+  assert.doesNotMatch(header, /sugerir-evento/, "the unlisted page stays unlisted");
+});
