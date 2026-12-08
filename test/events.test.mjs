@@ -802,4 +802,6 @@ test("the tours index lists every tour experience (user directive)", () => {
   assert.match(page, /secondaryCategories \?\? \[\]\)\.includes\("tours"\)/, "secondary tours included");
     assert.match(page, /tourPage\?\.url/, "prefers the dedicated tour page when one exists");
   assert.match(page, /lugar=\$\{tour\.id\}/, "falls back to the place deep link");
+  assert.match(page, /import services from "\.\.\/services\.mjs";/, "experiences come from services.mjs");
+  assert.match(page, /service\.tour === true/, "only tour-flagged services are listed");
 });

@@ -20,6 +20,8 @@
 //   location    optional { placeId } or { name, latitude, longitude }.
 //   image       optional { url, alt: { es, en } } — /img/servicios/<slug>.webp
 //               (WebP, <=150 KB, <=1600 px; guarded like the other galleries).
+//   tour        optional true — the services record IS a bookable experience;
+//               the /tours page lists it until it graduates to a place (coordinates).
 //   sourceUrl   optional public link; when present must be https.
 //   status      "verified" | "unverified" — field-verified by the team only.
 //   contactNote INTERNAL ONLY — operational notes; never rendered.
@@ -64,6 +66,7 @@ const services = [
   },
   {
     id: "camino-a-la-sanacion",
+    tour: true,
     title: {
       es: "Camino a la Sanación — Experiencias de sanación ancestral",
       en: "Camino a la Sanación — Ancestral Healing Experiences",

@@ -1,4 +1,5 @@
 import { attractions } from "../attractions.mjs";
+import services from "../services.mjs";
 
 export const metadata = {
   title: "Tours y experiencias | FCPqroo",
@@ -14,6 +15,10 @@ export default function Tours() {
   const tours = attractions.filter(
     (place) => place.category === "tours" || (place.secondaryCategories ?? []).includes("tours"),
   );
+  // Experiences (user directive): service records flagged as tours — bookable
+  // programs without published coordinates yet; they graduate to places (with
+  // map pins) once the venue pin is known.
+  const experiences = services.filter((service) => service.tour === true);
   return (
     <main style={{ maxWidth: "46rem", margin: "0 auto", padding: "1.25rem 1rem 3rem", lineHeight: 1.65 }}>
       <p style={{ margin: "0 0 0.25rem" }}>
@@ -59,6 +64,56 @@ export default function Tours() {
           );
         })}
       </ul>
+      {experiences.length > 0 && (
+        <>
+          <h2 style={{ margin: "1.75rem 0 0.5rem", fontSize: "1.1rem" }}>
+            <span className="l10n-es">Experiencias con reservación</span>
+            <span className="l10n-en">Bookable experiences</span>
+          </h2>
+          <ul className="services-list">
+            {experiences.map((service) => {
+              const wa = (service.whatsapp ?? service.phone ?? "").replace(/[^0-9]/g, "");
+              return (
+                <li key={service.id} className="service-card" id={service.id}>
+                  {service.image && (
+                    <img
+                      className="service-card__media"
+                      src={service.image.url}
+                      alt={service.image.alt.es}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  <div className="service-card__body">
+                    <h3 style={{ margin: "0.2rem 0 0.4rem", fontSize: "1.15rem" }}>
+                      <span className="l10n-es">{service.title.es}</span>
+                      <span className="l10n-en">{service.title.en}</span>
+                    </h3>
+                    <p style={{ margin: "0 0 0.6rem" }}>
+                      <span className="l10n-es">{service.description.es}</span>
+                      <span className="l10n-en">{service.description.en}</span>
+                    </p>
+                    <div className="service-actions">
+                      {service.phone && (
+                        <a href={`tel:${(service.phone ?? "").replace(/[^0-9]/g, "")}`}>
+                          <span className="l10n-es">Llamar</span>
+                          <span className="l10n-en">Call</span>
+                        </a>
+                      )}
+                      {wa && (
+                        <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">
+                          WhatsApp
+                        </a>
+                      )}
+                      {service.email && <a href={`mailto:${service.email}`}>Email</a>}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
     </main>
   );
 }
