@@ -437,3 +437,15 @@ test("the gallery is buttons-only — no overlay scrollbar (user directive)", ()
   assert.match(source, /scrollGallery\(1\)/, "arrows remain the control");
   assert.match(source, /onGalleryScroll/, "the counter still tracks swipes");
 });
+
+test("Google Maps action uses the place's own coordinates; directions stays separate", () => {
+  const place = { id: "demo", name: { es: "Demo", en: "Demo" }, latitude: 19.577, longitude: -88.045, category: "nature" };
+  const portal = placePortal(place, "es");
+  const maps = portal.actions.find((a) => a.id === "googleMaps");
+  assert.ok(maps, "Google Maps action present");
+  assert.equal(maps.href, "https://www.google.com/maps/search/?api=1&query=19.577,-88.045");
+  assert.equal(maps.external, true);
+  assert.equal(portal.actions.some((a) => a.id === "directions"), false, "no directions action without directionsUrl");
+  const noCoords = placePortal({ id: "x", name: { es: "X", en: "X" }, category: "nature" }, "es");
+  assert.equal(noCoords.actions.some((a) => a.id === "googleMaps"), false, "no maps action without coordinates");
+});

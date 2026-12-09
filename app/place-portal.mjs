@@ -90,6 +90,13 @@ function photosView(attraction, language) {
   return list.length ? list : null;
 }
 
+export function googleMapsUrl(place) {
+  const lat = place?.latitude;
+  const lon = place?.longitude;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`;
+}
+
 export function placePortal(attraction, language) {
   const ui = uiText(language);
   if (!attraction) {
@@ -110,6 +117,7 @@ export function placePortal(attraction, language) {
   const whatsapp = whatsappUrl(attraction.whatsapp);
   const website = websiteUrl(attraction.website);
   const directions = directionsUrlFor(attraction);
+  const googleMaps = googleMapsUrl(attraction);
 
   const details = [
     { id: "address", label: ui.labelAddress, value: text(attraction.address, language) },
@@ -121,6 +129,7 @@ export function placePortal(attraction, language) {
 
   const actions = [
     { id: "directions", label: ui.directions, href: directions, external: true },
+    { id: "googleMaps", label: "Google Maps", href: googleMaps, external: true },
     { id: "call", label: ui.actionCall, href: call, external: false },
     { id: "whatsapp", label: ui.actionWhatsapp, href: whatsapp, external: true },
     { id: "website", label: ui.actionWebsite, href: website, external: true },
