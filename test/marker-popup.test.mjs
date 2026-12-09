@@ -110,6 +110,6 @@ test("marker selection still drives the below-map portal with matching content",
       assert.equal(portal.statusLabel, popup.statusLabel);
     }
   }
-  assert.deepEqual(placePortal(approximatePlace, "es").actions, []);
-  assert.deepEqual(placePortal(market, "es").actions.map(({ id }) => id), ["directions", "call"]);
+  assert.deepEqual(placePortal(approximatePlace, "es").actions.map(({ id }) => id), ["googleMaps"]);
+  assert.deepEqual(placePortal(market, "es").actions.map(({ id }) => id), ["directions", "googleMaps", "call"]);
 });

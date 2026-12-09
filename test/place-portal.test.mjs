@@ -104,6 +104,7 @@ test("a selected verified place renders every available field and action", () =>
   assert.equal(view.lastUpdated, "2026-09-01");
   assert.deepEqual(view.actions, [
     { id: "directions", label: UI_TEXT.es.directions, href: verifiedPlace.directionsUrl, external: true },
+    { id: "googleMaps", label: "Google Maps", href: "https://www.google.com/maps/search/?api=1&query=19.58,-88.045", external: true },
     { id: "call", label: "Llamar", href: "tel:+529830000000", external: false },
     { id: "whatsapp", label: UI_TEXT.es.actionWhatsapp, href: "https://wa.me/529830000001", external: true },
     { id: "website", label: UI_TEXT.es.actionWebsite, href: "https://example.com", external: true },
@@ -125,6 +126,7 @@ test("portal text follows the ES/EN toggle", () => {
   assert.deepEqual(en.details.map(({ label }) => label), ["Address / community", "Hours", "Phone", "WhatsApp", "Website"]);
   assert.deepEqual(en.actions.map(({ label }) => label), [
     UI_TEXT.en.directions,
+    "Google Maps",
     "Call",
     UI_TEXT.en.actionWhatsapp,
     UI_TEXT.en.actionWebsite,
@@ -134,12 +136,12 @@ test("portal text follows the ES/EN toggle", () => {
   }
 });
 
-test("approximate places show the approximate badge, notes and no action buttons", () => {
+test("approximate places show the approximate badge, notes and only the Google Maps action", () => {
   for (const language of ["es", "en"]) {
     const view = placePortal(approximatePlace, language);
     assert.equal(view.status, "approximate");
     assert.equal(view.statusLabel, UI_TEXT[language].badgeApproximate);
-    assert.deepEqual(view.actions, []);
+    assert.deepEqual(view.actions.map(({ id }) => id), ["googleMaps"]);
     assert.equal(view.directionsNote, UI_TEXT[language].directionsUnavailable);
     assert.ok(view.verificationNote && view.lastUpdated);
     assert.deepEqual(view.details.map(({ id }) => id), ["address"]);
@@ -151,7 +153,7 @@ test("the verified market exposes only its available details and actions", () =>
     const view = placePortal(market, language);
     assert.equal(view.status, "verified");
     assert.equal(view.statusLabel, UI_TEXT[language].badgeVerified);
-    assert.deepEqual(actionIds(view), ["directions", "call"]);
+    assert.deepEqual(actionIds(view), ["directions", "googleMaps", "call"]);
     assert.equal(view.directionsNote, null);
     assert.deepEqual(view.details.map(({ id }) => id), ["address", "hours", "phone", "website"]);
     assert.equal(view.details.find(({ id }) => id === "website").value, "Under Construction");
@@ -160,17 +162,19 @@ test("the verified market exposes only its available details and actions", () =>
 });
 
 test("action buttons are hidden when data is missing, invalid or unverified", () => {
-  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, status: "unverified" }, "es")), ["call", "whatsapp", "website"]);
+  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, status: "unverified" }, "es")), ["googleMaps", "call", "whatsapp", "website"]);
   assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, locationAccuracy: "approximate" }, "es")), [
+    "googleMaps",
     "call",
     "whatsapp",
     "website",
   ]);
-  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, directionsUrl: null }, "es")), ["call", "whatsapp", "website"]);
-  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, phone: null }, "es")), ["directions", "whatsapp", "website"]);
-  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, whatsapp: "" }, "es")), ["directions", "call", "website"]);
+  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, directionsUrl: null }, "es")), ["googleMaps", "call", "whatsapp", "website"]);
+  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, phone: null }, "es")), ["directions", "googleMaps", "whatsapp", "website"]);
+  assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, whatsapp: "" }, "es")), ["directions", "googleMaps", "call", "website"]);
   assert.deepEqual(actionIds(placePortal({ ...verifiedPlace, website: "http://example.com" }, "es")), [
     "directions",
+    "googleMaps",
     "call",
     "whatsapp",
   ]);
@@ -179,7 +183,7 @@ test("action buttons are hidden when data is missing, invalid or unverified", ()
   assert.equal(unavailable.statusLabel, "Unavailable");
   assert.ok(!actionIds(unavailable).includes("directions"));
   const bare = placePortal({ ...verifiedPlace, phone: null, whatsapp: null, website: null, hours: null, address: null }, "es");
-  assert.deepEqual(actionIds(bare), ["directions"]);
+  assert.deepEqual(actionIds(bare), ["directions", "googleMaps"]);
   assert.deepEqual(bare.details, []);
 });
 
@@ -356,7 +360,7 @@ test("the committed Kantemo record renders its facebook link and nothing else ne
 test("the market renders phone-only contact with no empty Batch A rows", () => {
   for (const language of ["es", "en"]) {
     const view = placePortal(market, language);
-    assert.deepEqual(actionIds(view), ["directions", "call"]);
+    assert.deepEqual(actionIds(view), ["directions", "googleMaps", "call"]);
     assert.equal(view.emailAction, null);
     assert.deepEqual(view.socialLinks, []);
     assert.equal(view.officialSources, null);
