@@ -179,36 +179,6 @@ const events = [
     lastUpdated: "2026-10-15",
   },
   {
-    id: "festival-academico-demuestra-tu-talento-2026",
-    title: {
-      es: "Demuestra tu Talento — Festival Académico",
-      en: "Show Your Talent — Academic Festival",
-    },
-    description: {
-      es: "Convocatoria a la comunidad estudiantil del CBTis 72: un festival académico para poner a prueba los conocimientos, desarrollar habilidades y demostrar el talento en las diferentes áreas del saber. Acércate a tus docentes y academias para conocer las disciplinas participantes, los requisitos y el proceso de preparación (convocatoria del Festival Académico 2027).",
-      en: "Open call to the CBTis 72 student community: an academic festival to test knowledge, build skills and showcase talent across the different fields of learning. Ask your teachers and academies for the participating disciplines, requirements and preparation process (call for the 2027 Academic Festival).",
-    },
-    startAt: "2026-12-08",
-    endAt: "2026-12-08",
-    venue: {
-      name: { es: "CBTis 72, Felipe Carrillo Puerto", en: "CBTis 72, Felipe Carrillo Puerto" },
-      latitude: 19.57631580721072,
-      longitude: -88.0510277824606,
-    },
-    category: "culture",
-    image: {
-      url: "/img/eventos/festival-academico-demuestra-tu-talento-2026.webp",
-      alt: {
-        es: "Cartel de Demuestra tu Talento — Festival Académico en el CBTis 72",
-        en: "Poster for Show Your Talent — Academic Festival at CBTis 72",
-      },
-    },
-    contactNote: "Verified from the school's Facebook post and bit.ly/XXVIFA (Nov 2026). The poster brands it 'Festival Académico 2027' while the cited date is Dec 8, 2026 — Dec 8 may be the kickoff or tryouts; confirm the festival date with the school.",
-    sourceUrl: "https://www.facebook.com/share/p/1Knw99fTcP/",
-    status: "published",
-    lastUpdated: "2026-11-29",
-  },
-  {
     id: "taller-derechos-agrarios-mujeres-2026",
     title: {
       es: "Taller: Derechos Agrarios de las Mujeres",
