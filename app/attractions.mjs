@@ -1207,10 +1207,12 @@ export const attractions = [
     locationAccuracy: "approximate",
     directionsUrl: null,
     photos: [
-      {
-        url: "/img/lugares/sukai.webp",
-        alt: { es: "SUKAI, restaurante japonés en el centro de Felipe Carrillo Puerto", en: "SUKAI, Japanese restaurant in downtown Felipe Carrillo Puerto" },
-      },
+      { url: "/img/lugares/sukai-logo.webp", alt: { es: "Logotipo de SUKAI", en: "SUKAI logo" } },
+      { url: "/img/lugares/sukai.webp", alt: { es: "Entrada de SUKAI, restaurante japonés en Felipe Carrillo Puerto", en: "Front entrance of SUKAI, Japanese restaurant in Felipe Carrillo Puerto" } },
+      { url: "/img/lugares/sukai-2.webp", alt: { es: "Terraza trasera de SUKAI", en: "Back terrace at SUKAI" } },
+      { url: "/img/lugares/sukai-3.webp", alt: { es: "Plato combinado de sushi de SUKAI", en: "Mixed sushi combo plate at SUKAI" } },
+      { url: "/img/lugares/sukai-4.webp", alt: { es: "Menú de SUKAI (página 1)", en: "SUKAI menu (page 1)" } },
+      { url: "/img/lugares/sukai-5.webp", alt: { es: "Menú de SUKAI (página 2)", en: "SUKAI menu (page 2)" } },
     ],
     hoursDisplay: { es: "Jueves a lunes, 5:00 – 10:30 PM; martes y miércoles cerrado", en: "Thursday to Monday, 5:00 – 10:30 PM; closed Tuesday and Wednesday" },
     phone: "+52 983 132 1237",
