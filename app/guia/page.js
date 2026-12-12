@@ -264,6 +264,44 @@ export default function Guia() {
       </h2>
       <ul>
         <li style={li}>
+          <strong>{placeLink("balam-nah-felipe-carrillo-puerto", "Balam-Nah")}</strong> —{" "}
+          <Es>la mejor base en RV o con presupuesto mínimo: zona de camping junto a la laguna,
+          a minutos del centro para víveres, agua y hielo. Estamos empezando: con aviso previo
+          preparamos limpieza, insumos y comida — en llegadas de último momento no podemos
+          ofrecer comida ni servicios, así que llega autosuficiente. Para comer sin depender de
+          aviso, compra en el pueblo antes de llegar: {placeLink("el-tekaxeno-mercado-fcp", "El Tekaxeño")}{" "}
+          en el mercado (cocina yucateca para llevar, hasta las 4 pm), {placeLink("el-pollo-caribeno", "El Pollo Caribeño")}{" "}
+          (pollo para llevar, 10:00–17:00), el lechón del mercado los fines de semana, o{" "}
+          {placeLink("sukai", "SUKAI")} para la cena (jueves a lunes, 17:00–22:30). Viajeros de
+          RV lo registran en{" "}
+          <a
+            href="https://ioverlander.com/places/8d33b2aa-009a-4915-ac52-6775b96a5568"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            iOverlander
+          </a>
+          ; confirma por WhatsApp la tarifa por noche y los detalles de RV (conexiones, agua,
+          acceso para tu vehículo).</Es>{" "}
+          <En>The best base for RV or minimal-budget travel: a camping area by the lagoon,
+          minutes from town for groceries, water and ice. We're just starting out: with advance
+          notice we can prepare cleaning, supplies and food — on short notice we can't offer
+          food or services, so arrive self-sufficient. For meals without advance notice, buy in
+          town before arriving: {placeLink("el-tekaxeno-mercado-fcp", "El Tekaxeño")} at the
+          market (Yucatecan food to go, until 4 PM), {placeLink("el-pollo-caribeno", "El Pollo Caribeño")}{" "}
+          (chicken to go, 10 AM–5 PM), weekend lechón at the market, or {placeLink("sukai", "SUKAI")}{" "}
+          for dinner (Thursday to Monday, 5–10:30 PM). RV travelers list it on{" "}
+          <a
+            href="https://ioverlander.com/places/8d33b2aa-009a-4915-ac52-6775b96a5568"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            iOverlander
+          </a>
+          ; confirm the nightly rate and RV specifics (hookups, water, rig access) by
+          WhatsApp.</En>
+        </li>
+        <li style={li}>
           <strong>{placeLink("hotel-aldea-cruzoob", "Hotel Aldea Cruzo'ob — Cabañas y Restaurante")}</strong>{" "}
           (~10 min del centro):{" "}
           <Es>cabañas amplias y frescas con alberca, restaurante y wifi; acepta mascotas;
@@ -295,8 +333,8 @@ export default function Guia() {
         </li>
         <li style={li}>
           <strong>{placeLink("tumben-chankaj", "Tumben Chankaj")}</strong> (~10 min):{" "}
-          <Es>camping y RV junto a la laguna — la opción de pernocta más flexible de la zona.</Es>{" "}
-          <En>Lagoon-side camping and RV — the most flexible overnight option around.</En>
+          <Es>camping y RV junto a la laguna.</Es>{" "}
+          <En>Lagoon-side camping and RV.</En>
         </li>
         <li style={li}>
           <strong>{placeLink("hotel-tihosuco-colonial", "Hotel Tihosuco Colonial")}</strong>{" "}
