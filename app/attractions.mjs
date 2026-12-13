@@ -1509,6 +1509,111 @@ export const attractions = [
     contactNote: "Photo uploaded Dec 2026, cropped to the marked storefront; a clean daylight reshoot would improve it.",
     lastUpdated: "2026-12-07",
   },
+  {
+    id: "floreria-lilac-floral",
+    category: "shop",
+    name: { es: "Florería Lilac Floral", en: "Lilac Floral Florist" },
+    description: {
+      es: "Florería familiar para regalos, bodas y eventos: ramos y arreglos florales para cada ocasión, además de plantas, arreglos con peluches y flores tejidas.",
+      en: "Family florist for gifts, weddings and events: bouquets and floral arrangements for every occasion, plus plants, plush-toy bouquets and crocheted flowers.",
+    },
+    latitude: 19.579911455384703,
+    longitude: -88.04495038519636,
+    status: "verified",
+    locationAccuracy: "exact",
+    directionsUrl: "https://maps.app.goo.gl/ubRq6t1cPqmftcWX8",
+    hoursDisplay: { es: "Lunes a domingo, 8:00 AM – 10:00 PM", en: "Monday to Sunday, 8:00 AM – 10:00 PM" },
+    phone: "+52 983 114 3653",
+    website: "https://todoflorerias.com.mx/quintana-roo/felipe-carrillo-puerto/floreria-lilac-floral/",
+    socialLinks: {
+      facebook: "https://www.facebook.com/LilacFloralfcp/",
+      instagram: "https://www.instagram.com/lilac.floral/",
+    },
+    verificationSourceUrls: [
+      "https://maps.app.goo.gl/ubRq6t1cPqmftcWX8",
+      "https://todoflorerias.com.mx/quintana-roo/felipe-carrillo-puerto/floreria-lilac-floral/",
+      "https://www.instagram.com/lilac.floral/",
+      "https://www.facebook.com/LilacFloralfcp/",
+    ],
+    verificationNote: {
+      es: "Datos, coordenadas, contacto, horario y fotografías proporcionados por el equipo (dic 2026).",
+      en: "Details, coordinates, contact information, hours and photographs supplied by the team (Dec 2026).",
+    },
+    photos: [
+      {
+        url: "/img/lugares/floreria-lilac-floral.webp",
+        alt: { es: "Arreglo de liliums blancos y rosas rojas de Lilac Floral", en: "White lily and red rose arrangement by Lilac Floral" },
+      },
+      {
+        url: "/img/lugares/floreria-lilac-floral-2.webp",
+        alt: { es: "Decoración floral para boda en una iglesia", en: "Wedding floral decorations inside a church" },
+      },
+      {
+        url: "/img/lugares/floreria-lilac-floral-3.webp",
+        alt: { es: "Arreglos florales blancos y lavanda para una ceremonia", en: "White and lavender floral arrangements for a ceremony" },
+      },
+      {
+        url: "/img/lugares/floreria-lilac-floral-4.webp",
+        alt: { es: "Decoración floral blanca para una ceremonia al aire libre", en: "White floral decorations for an outdoor ceremony" },
+      },
+      {
+        url: "/img/lugares/floreria-lilac-floral-5.webp",
+        alt: { es: "Ramo amarillo con flores tejidas y una mariposa decorativa", en: "Yellow bouquet with crocheted flowers and a decorative butterfly" },
+      },
+      {
+        url: "/img/lugares/floreria-lilac-floral-6.webp",
+        alt: { es: "Plantas en maceta a la venta en Lilac Floral", en: "Potted plants for sale at Lilac Floral" },
+      },
+      {
+        url: "/img/lugares/floreria-lilac-floral-7.webp",
+        alt: { es: "Ramo de rosas, gerberas y peluches de Lilac Floral", en: "Rose, gerbera and plush-toy bouquet by Lilac Floral" },
+      },
+      {
+        url: "/img/lugares/floreria-lilac-floral-logo.webp",
+        alt: { es: "Logotipo de Florería Lilac Floral", en: "Lilac Floral florist logo" },
+      },
+    ],
+    lastUpdated: "2026-12-14",
+  },
+  {
+    id: "jimmy-cochinita-pibil",
+    category: "food",
+    name: { es: "Jimmy — Cochinita Pibil", en: "Jimmy — Cochinita Pibil" },
+    description: {
+      es: "Negocio familiar de cochinita pibil: carne marinada con achiote y naranja agria, envuelta en hojas de plátano y cocida lentamente en un píib, el horno tradicional bajo tierra. Tacos, tortas y servicio para eventos pequeños y grandes.",
+      en: "Family-run cochinita pibil business: meat marinated with achiote and bitter orange, wrapped in banana leaves and slow-cooked in a píib, the traditional underground oven. Tacos, tortas and catering for small and large events.",
+    },
+    latitude: 19.585495735560166,
+    longitude: -88.04276167993815,
+    status: "verified",
+    locationAccuracy: "exact",
+    directionsUrl: "https://maps.app.goo.gl/cA1GKRXYATpQHGLG9",
+    phone: "+52 983 106 7118",
+    verificationSourceUrls: ["https://maps.app.goo.gl/cA1GKRXYATpQHGLG9"],
+    verificationNote: {
+      es: "Datos, coordenadas, contacto y fotografías proporcionados por el equipo (dic 2026).",
+      en: "Details, coordinates, contact information and photographs supplied by the team (Dec 2026).",
+    },
+    photos: [
+      {
+        url: "/img/lugares/jimmy-cochinita-pibil.webp",
+        alt: { es: "Tacos de cochinita pibil de Jimmy con naranjas y aguas frescas", en: "Jimmy's cochinita pibil tacos with oranges and fresh drinks" },
+      },
+      {
+        url: "/img/lugares/jimmy-cochinita-pibil-2.webp",
+        alt: { es: "Comensales en el local de Jimmy Cochinita Pibil", en: "Diners inside Jimmy Cochinita Pibil" },
+      },
+      {
+        url: "/img/lugares/jimmy-cochinita-pibil-3.webp",
+        alt: { es: "Torta de cochinita pibil con aguacate y cebolla morada", en: "Cochinita pibil torta with avocado and red onion" },
+      },
+      {
+        url: "/img/lugares/jimmy-cochinita-pibil-logo.webp",
+        alt: { es: "Logotipo de Jimmy Tacos y Tortas con tacos de cochinita", en: "Jimmy Tacos y Tortas logo with cochinita tacos" },
+      },
+    ],
+    lastUpdated: "2026-12-14",
+  },
 ];
 
 export function filterAttractions(category, query = "") {

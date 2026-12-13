@@ -483,5 +483,29 @@
       "es": "Agua Purificada San Francisco",
       "en": "Agua Purificada San Francisco"
     }
+  },
+  {
+    "id": "floreria-lilac-floral",
+    "category": "shop",
+    "latitude": 19.579911455384703,
+    "longitude": -88.04495038519636,
+    "status": "verified",
+    "locationAccuracy": "exact",
+    "name": {
+      "es": "Florería Lilac Floral",
+      "en": "Lilac Floral Florist"
+    }
+  },
+  {
+    "id": "jimmy-cochinita-pibil",
+    "category": "food",
+    "latitude": 19.585495735560166,
+    "longitude": -88.04276167993815,
+    "status": "verified",
+    "locationAccuracy": "exact",
+    "name": {
+      "es": "Jimmy — Cochinita Pibil",
+      "en": "Jimmy — Cochinita Pibil"
+    }
   }
 ]

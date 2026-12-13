@@ -426,3 +426,41 @@ test("categories filter locally (empty categories allowed) and All restores ever
   assert.deepEqual(filterAttractions("all"), attractions);
   assert.ok(filterAttractions("food").includes(market));
 });
+
+
+test("Lilac Floral and Jimmy are verified, exact, bilingual and fully photographed", () => {
+  const lilac = attractions.find(({ id }) => id === "floreria-lilac-floral");
+  const jimmy = attractions.find(({ id }) => id === "jimmy-cochinita-pibil");
+  assert.ok(lilac);
+  assert.ok(jimmy);
+
+  assert.equal(lilac.category, "shop");
+  assert.equal(lilac.status, "verified");
+  assert.equal(lilac.locationAccuracy, "exact");
+  assert.equal(lilac.latitude, 19.579911455384703);
+  assert.equal(lilac.longitude, -88.04495038519636);
+  assert.equal(lilac.phone, "+52 983 114 3653");
+  assert.match(lilac.hoursDisplay.es, /8:00 AM – 10:00 PM/);
+  assert.equal(lilac.photos.length, 8);
+  assert.equal(directionsUrlFor(lilac), "https://maps.app.goo.gl/ubRq6t1cPqmftcWX8");
+
+  assert.equal(jimmy.category, "food");
+  assert.equal(jimmy.status, "verified");
+  assert.equal(jimmy.locationAccuracy, "exact");
+  assert.equal(jimmy.latitude, 19.585495735560166);
+  assert.equal(jimmy.longitude, -88.04276167993815);
+  assert.equal(jimmy.phone, "+52 983 106 7118");
+  assert.equal(jimmy.photos.length, 4);
+  assert.equal("hoursDisplay" in jimmy, false, "Jimmy's hours stay unpublished until confirmed");
+  assert.equal("hours" in jimmy, false, "no structured hours either");
+  assert.equal(directionsUrlFor(jimmy), "https://maps.app.goo.gl/cA1GKRXYATpQHGLG9");
+
+  for (const place of [lilac, jimmy]) {
+    assert.ok(place.name.es && place.name.en);
+    assert.ok(place.description.es && place.description.en);
+    for (const photo of place.photos) {
+      assert.match(photo.url, /^\/img\/lugares\/[a-z0-9-]+\.webp$/);
+      assert.ok(photo.alt.es && photo.alt.en, `${place.id}: bilingual photo alt`);
+    }
+  }
+});

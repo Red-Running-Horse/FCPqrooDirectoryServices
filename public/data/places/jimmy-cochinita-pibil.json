@@ -1,0 +1,47 @@
+{
+  "id": "jimmy-cochinita-pibil",
+  "description": {
+    "es": "Negocio familiar de cochinita pibil: carne marinada con achiote y naranja agria, envuelta en hojas de plátano y cocida lentamente en un píib, el horno tradicional bajo tierra. Tacos, tortas y servicio para eventos pequeños y grandes.",
+    "en": "Family-run cochinita pibil business: meat marinated with achiote and bitter orange, wrapped in banana leaves and slow-cooked in a píib, the traditional underground oven. Tacos, tortas and catering for small and large events."
+  },
+  "directionsUrl": "https://maps.app.goo.gl/cA1GKRXYATpQHGLG9",
+  "phone": "+52 983 106 7118",
+  "verificationSourceUrls": [
+    "https://maps.app.goo.gl/cA1GKRXYATpQHGLG9"
+  ],
+  "verificationNote": {
+    "es": "Datos, coordenadas, contacto y fotografías proporcionados por el equipo (dic 2026).",
+    "en": "Details, coordinates, contact information and photographs supplied by the team (Dec 2026)."
+  },
+  "photos": [
+    {
+      "url": "/img/lugares/jimmy-cochinita-pibil.webp",
+      "alt": {
+        "es": "Tacos de cochinita pibil de Jimmy con naranjas y aguas frescas",
+        "en": "Jimmy's cochinita pibil tacos with oranges and fresh drinks"
+      }
+    },
+    {
+      "url": "/img/lugares/jimmy-cochinita-pibil-2.webp",
+      "alt": {
+        "es": "Comensales en el local de Jimmy Cochinita Pibil",
+        "en": "Diners inside Jimmy Cochinita Pibil"
+      }
+    },
+    {
+      "url": "/img/lugares/jimmy-cochinita-pibil-3.webp",
+      "alt": {
+        "es": "Torta de cochinita pibil con aguacate y cebolla morada",
+        "en": "Cochinita pibil torta with avocado and red onion"
+      }
+    },
+    {
+      "url": "/img/lugares/jimmy-cochinita-pibil-logo.webp",
+      "alt": {
+        "es": "Logotipo de Jimmy Tacos y Tortas con tacos de cochinita",
+        "en": "Jimmy Tacos y Tortas logo with cochinita tacos"
+      }
+    }
+  ],
+  "lastUpdated": "2026-12-14"
+}
