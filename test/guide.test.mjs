@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { closeSync, existsSync, openSync, readFileSync, readSync } from "node:fs";
+import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from "node:fs";
 import test from "node:test";
 
 // /guia contract — bilingual by design ("el español guía"): Spanish renders as
@@ -137,6 +137,50 @@ test("guide images: lazy, sized, bilingual alt, rounded like the cards, on disk"
     assert.equal(height, actual.height, `${src} height attr matches the file`);
     assert.ok(actual.width <= 1200, `${src} ~1200px wide or narrower`);
   }
+});
+
+test("route media: click-to-play video, matching poster, and both PDF guides on disk", () => {
+  const videos = page.match(/<video[\s\S]*?<\/video>/g) ?? [];
+  assert.equal(videos.length, 1, "one native route video");
+  const video = videos[0];
+  const openingTag = video.match(/<video[\s\S]*?>/)?.[0] ?? "";
+
+  assert.match(openingTag, /className="guide-route-video"/);
+  assert.match(openingTag, /\scontrols(?:\s|>)/, "native playback controls");
+  assert.match(openingTag, /preload="none"/, "MP4 is not downloaded before play");
+  assert.match(openingTag, /\splaysInline(?:\s|>)/, "mobile playback stays inline");
+  assert.doesNotMatch(openingTag, /\sautoPlay(?:\s|=|>)/i, "no autoplay");
+  assert.match(openingTag, /poster="\/media\/cancun-fcp-terminal-poster\.webp"/);
+  assert.match(openingTag, /aria-label="[^"]+ \/ [^"]+"/, "bilingual accessible name");
+  assert.match(video, /<source src="\/media\/cancun-fcp-terminal-map\.mp4" type="video\/mp4" \/>/);
+
+  const media = [
+    "/media/cancun-fcp-terminal-map.mp4",
+    "/media/cancun-fcp-terminal-poster.webp",
+    "/docs/cancun-fcp-transport-guide-es.pdf",
+    "/docs/cancun-fcp-transport-guide-en.pdf",
+  ];
+  for (const path of media) {
+    const file = new URL(`../public${path}`, import.meta.url);
+    assert.ok(existsSync(file), `${path} exists on disk`);
+    assert.ok(statSync(file).size > 0, `${path} is not empty`);
+  }
+
+  const poster = webpSize(new URL("../public/media/cancun-fcp-terminal-poster.webp", import.meta.url));
+  assert.deepEqual(poster, { width: 960, height: 540 }, "poster matches the 16:9 web video box");
+
+  for (const path of ["/docs/cancun-fcp-transport-guide-es.pdf", "/docs/cancun-fcp-transport-guide-en.pdf"]) {
+    assert.ok(page.includes(`href="${path}"`), `${path} is linked from the guide`);
+    const pdf = readFileSync(new URL(`../public${path}`, import.meta.url));
+    assert.equal(pdf.subarray(0, 5).toString("ascii"), "%PDF-", `${path} is a valid PDF file`);
+  }
+
+  const videoCss = theme.match(/\.guide-route-video\s*\{([^}]*)\}/)?.[1];
+  assert.match(videoCss, /width:\s*100%/, "video is responsive");
+  assert.match(videoCss, /aspect-ratio:\s*16 \/ 9/, "poster reserves the playback box");
+  const downloadCss = theme.match(/\.guide-route-media__download\s*\{([^}]*)\}/)?.[1];
+  assert.match(downloadCss, /min-height:\s*44px/, "download links have mobile-sized tap targets");
+  assert.match(theme, /\.guide-route-media__download:focus-visible/, "keyboard focus remains visible");
 });
 
 test("one toggle site-wide, owned by the layout-level provider; <html lang> contract intact", () => {

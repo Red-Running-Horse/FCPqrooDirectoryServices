@@ -91,6 +91,42 @@ export default function Guia() {
       <h2 style={h2}>
         <Es>Cómo llegar</Es> <En>Getting there</En>
       </h2>
+
+      <section className="guide-route-media" aria-labelledby="route-video-title">
+        <h3 id="route-video-title" style={{ ...h3, marginTop: 0 }}>
+          <Es>Del Aeropuerto de Cancún a Felipe Carrillo Puerto</Es>{" "}
+          <En>Cancún Airport to Felipe Carrillo Puerto</En>
+        </h3>
+        <p>
+          <Es>Mira el recorrido de 68 segundos: ADO a Playa del Carmen, el traslado a pie o en taxi al colectivo directo y la llegada por Tulum. El video no se reproduce ni se descarga automáticamente.</Es>{" "}
+          <En>Watch the 68-second route: ADO to Playa del Carmen, the walk or taxi transfer to the direct colectivo, and arrival through Tulum. The video does not autoplay or download automatically.</En>
+        </p>
+        <video
+          className="guide-route-video"
+          controls
+          preload="none"
+          playsInline
+          poster="/media/cancun-fcp-terminal-poster.webp"
+          aria-label="Recorrido del Aeropuerto de Cancún a Felipe Carrillo Puerto / Cancún Airport to Felipe Carrillo Puerto route"
+        >
+          <source src="/media/cancun-fcp-terminal-map.mp4" type="video/mp4" />
+          <Es>Tu navegador no puede reproducir el video. Descarga la guía en PDF para ver el recorrido.</Es>{" "}
+          <En>Your browser cannot play the video. Download the PDF guide for the route.</En>
+        </video>
+        <p className="guide-route-media__caption">
+          <Es>El video orienta; las guías puerta a puerta contienen los pasos físicos, coordenadas, rutas peatonales, opciones de taxi y códigos QR. Confirma tarifas, horarios y paradas el mismo día.</Es>{" "}
+          <En>The video provides orientation; the door-to-door guides contain the physical steps, coordinates, walking routes, taxi options and QR codes. Confirm fares, schedules and stands on the day of travel.</En>
+        </p>
+        <nav className="guide-route-media__downloads" aria-label="Descargas de la guía de transporte / Transport guide downloads">
+          <a className="guide-route-media__download guide-route-media__download--primary" href="/docs/cancun-fcp-transport-guide-es.pdf">
+            <span lang="es">Descargar guía en español</span><span aria-hidden="true"> · PDF</span>
+          </a>
+          <a className="guide-route-media__download" href="/docs/cancun-fcp-transport-guide-en.pdf" lang="en">
+            Download English guide · PDF
+          </a>
+        </nav>
+      </section>
+
       <h3 style={h3}>
         <Es>Tren Maya (recomendado)</Es> <En>Tren Maya (recommended)</En>
       </h3>

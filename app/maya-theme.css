@@ -198,6 +198,98 @@
   text-align: center;
 }
 
+/* Route video and printable door-to-door guides. The poster reserves the
+   16:9 box before playback; preload="none" in the markup keeps the MP4 off
+   the network until the visitor explicitly asks to watch it. */
+.guide-route-media {
+  margin: 1rem 0 1.75rem;
+  padding: 1rem;
+  background: var(--cream);
+  border: 1px solid var(--sand-line);
+  border-radius: var(--radius-card);
+}
+
+.guide-route-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--obsidian);
+  border-radius: var(--radius-sm);
+}
+
+.guide-route-video:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+}
+
+.guide-route-media__caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+}
+
+.guide-route-media__downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.guide-route-media__download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--turquoise);
+  border-radius: var(--radius-sm);
+  color: var(--turquoise);
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.guide-route-media__download--primary {
+  border-color: var(--terracotta);
+  color: #fff;
+  background: var(--terracotta);
+}
+
+.guide-route-media__download:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.guide-route-media__download--primary:hover {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+}
+
+.guide-route-media__download:not(.guide-route-media__download--primary):hover {
+  background: var(--sand-deep);
+}
+
+.guide-route-media__download:focus-visible {
+  outline: 3px solid var(--obsidian);
+  outline-offset: 3px;
+}
+
+@media (max-width: 35rem) {
+  .guide-route-media {
+    padding: 0.8rem;
+  }
+
+  .guide-route-media__downloads {
+    flex-direction: column;
+  }
+
+  .guide-route-media__download {
+    width: 100%;
+  }
+}
+
 /* Language toggle: lives in the site nav now (one toggle site-wide, driven
    by the layout-level provider). On the terracotta bar it reads as a sand
    pill: transparent buttons, sand text, marigold pressed state. */
