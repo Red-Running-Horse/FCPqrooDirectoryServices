@@ -464,3 +464,37 @@ test("Lilac Floral and Jimmy are verified, exact, bilingual and fully photograph
     }
   }
 });
+
+
+test("Community Tours Sian Ka'an is a sourced bilingual tour operator, not a priced offer", () => {
+  const tour = attractions.find(({ id }) => id === "community-tours-sian-kaan");
+  assert.ok(tour);
+  assert.equal(tour.category, "tours");
+  assert.equal(tour.name.es, "Community Tours Sian Ka’an");
+  assert.equal(tour.name.en, "Community Tours Sian Ka’an");
+  assert.match(tour.description.es, /familias mayas de Muyil y Chunyaxché/);
+  assert.match(tour.description.es, /Finalista del TO DO Award 2027/);
+  assert.match(tour.description.es, /Premio Ecuatorial 2006/);
+  assert.match(tour.description.en, /Maya families from Muyil and Chunyaxché/);
+  assert.match(tour.description.en, /TO DO Award 2027 finalist/);
+  assert.match(tour.description.en, /2006 Equator Prize winner/);
+  assert.equal(tour.latitude, 20.0749536);
+  assert.equal(tour.longitude, -87.6164492);
+  assert.equal(tour.status, "verified");
+  assert.equal(tour.locationAccuracy, "exact");
+  assert.equal(directionsUrlFor(tour), "https://maps.app.goo.gl/zwBbFbrqWQ1WxmPx6");
+  assert.equal(tour.website, "https://siankaantours.com.mx/");
+  assert.equal(tour.phone, "+52 984 114 0750");
+  assert.equal(tour.whatsapp, "+52 984 114 0750");
+  assert.equal(tour.email, "reservacionesctsk@siankaantours.com.mx");
+  assert.match(tour.hoursDisplay.es, /confirmar al reservar/);
+  assert.match(tour.hoursDisplay.en, /confirm when booking/);
+  assert.equal("hours" in tour, false, "no unsupported shared operating schedule");
+  assert.equal("priceLevel" in tour, false, "prices stay on the operator's experience pages");
+  assert.doesNotMatch(tour.description.es, /MXN|salidas desde FCP/i);
+  assert.doesNotMatch(tour.description.en, /MXN|FCP departures/i);
+  assert.deepEqual(tour.photos, []);
+  assert.ok(tour.verificationSourceUrls.includes("https://www.equatorinitiative.org/2017/05/28/community-tours-sian-kaan-ctsk/"));
+  assert.equal(tour.lastUpdated, "2026-12-15");
+  assert.equal(filterAttractions("tours").filter(({ id }) => id === tour.id).length, 1);
+});

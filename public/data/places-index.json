@@ -165,6 +165,18 @@
     }
   },
   {
+    "id": "community-tours-sian-kaan",
+    "category": "tours",
+    "latitude": 20.0749536,
+    "longitude": -87.6164492,
+    "status": "verified",
+    "locationAccuracy": "exact",
+    "name": {
+      "es": "Community Tours Sian Ka’an",
+      "en": "Community Tours Sian Ka’an"
+    }
+  },
+  {
     "id": "laguna-muyil-flotador-sian-kaan",
     "category": "nature",
     "secondaryCategories": [

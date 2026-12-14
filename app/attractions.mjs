@@ -783,6 +783,47 @@ export const attractions = [
   lastUpdated: "2026-10-03",
 },
 {
+  id: "community-tours-sian-kaan",
+  category: "tours",
+  name: {
+    es: "Community Tours Sian Ka’an",
+    en: "Community Tours Sian Ka’an",
+  },
+  description: {
+    es: "Cooperativa de turismo comunitario integrada por familias mayas de Muyil y Chunyaxché. Ofrece recorridos por los canales y lagunas de Sian Ka’an, visitas a la zona arqueológica de Muyil, kayak, observación de aves y experiencias al atardecer. Los puntos de encuentro, horarios, precios y servicios de transporte varían según la experiencia; confirmar directamente con la cooperativa. Finalista del TO DO Award 2027 y ganadora del Premio Ecuatorial 2006.",
+    en: "A community-tourism cooperative formed by Maya families from Muyil and Chunyaxché. It offers canal and lagoon excursions in Sian Ka’an, visits to the Muyil archaeological site, kayaking, birdwatching and sunset experiences. Meeting points, schedules, prices and transportation vary by experience; confirm directly with the cooperative. TO DO Award 2027 finalist and 2006 Equator Prize winner.",
+  },
+  latitude: 20.0749536,
+  longitude: -87.6164492,
+  status: "verified",
+  locationAccuracy: "exact",
+  directionsUrl: "https://maps.app.goo.gl/zwBbFbrqWQ1WxmPx6",
+  address: {
+    es: "Palapa de la cooperativa en Muyil (Chunyaxché), Municipio de Felipe Carrillo Puerto, Quintana Roo",
+    en: "Cooperative palapa in Muyil (Chunyaxché), Municipality of Felipe Carrillo Puerto, Quintana Roo",
+  },
+  hoursDisplay: {
+    es: "Horarios según la experiencia; confirmar al reservar",
+    en: "Schedules vary by experience; confirm when booking",
+  },
+  phone: "+52 984 114 0750",
+  whatsapp: "+52 984 114 0750",
+  email: "reservacionesctsk@siankaantours.com.mx",
+  website: "https://siankaantours.com.mx/",
+  verificationSourceUrls: [
+    "https://siankaantours.com.mx/",
+    "https://siankaantours.com.mx/experiences/bird-watching-tour-sian-kaan/",
+    "https://siankaantours.com.mx/2026/10/todo-award-2027-finalist/",
+    "https://www.equatorinitiative.org/2017/05/28/community-tours-sian-kaan-ctsk/",
+  ],
+  verificationNote: {
+    es: "Identidad, experiencias y contacto publicados por la cooperativa. El enlace oficial de Google Maps de su página de avistamiento de aves identifica la palapa de Muyil y proporciona las coordenadas. El TO DO Award 2027 figura como finalista en el anuncio oficial del premio; el Premio Ecuatorial 2006 está documentado por Equator Initiative. No se publican precios, salidas desde FCP ni un horario común porque varían según la experiencia.",
+    en: "Identity, experiences and contact details are published by the cooperative. The official Google Maps link on its birdwatching page identifies the Muyil palapa and supplies the coordinates. TO DO Award 2027 finalist status is supported by the award's official announcement; the 2006 Equator Prize is documented by the Equator Initiative. No prices, FCP departures or shared schedule are published here because they vary by experience.",
+  },
+  photos: [],
+  lastUpdated: "2026-12-15",
+},
+{
   id: "laguna-muyil-flotador-sian-kaan",
   category: "nature",
   secondaryCategories: ["tours"],
