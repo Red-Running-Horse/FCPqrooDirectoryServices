@@ -478,8 +478,8 @@ const nojkaajTour = {
   secondaryCategories: ["tours"],
   nameEs: "Noj Kaaj — Ruta de la Resistencia",
   nameEn: "Noj Kaaj — Resistance Route",
-  shortDescriptionEs: "Caminata histórica de 5 estaciones por el centro de Felipe Carrillo Puerto: comida tradicional maya, arte, música y testimonios, con traductor de inglés.",
-  shortDescriptionEn: "Five-station historical walking tour through downtown Felipe Carrillo Puerto: traditional Maya food, art, music and testimonies, with an English translator.",
+  shortDescriptionEs: "Caminata comunitaria de cinco estaciones por el centro histórico de Felipe Carrillo Puerto que conecta la memoria de la resistencia maya con comida tradicional, arte, música y testimonios locales. Incluye traducción al inglés; requiere reservación con al menos tres días de anticipación.",
+  shortDescriptionEn: "A five-station community walk through downtown Felipe Carrillo Puerto connecting the living memory of Maya resistance with traditional food, art, music and local testimonies. English translation is included; book at least three days in advance.",
   fullDescriptionEs: "Noj Kaaj («la Gran Ciudad», hoy Felipe Carrillo Puerto) guarda la memoria viva de la resistencia maya en el corazón de la Zona Maya. En este recorrido de 3–4 horas la historia no se cuenta: se camina, se saborea y se escucha, junto a la comunidad que la mantiene viva. Incluye recorrido a pie de cinco estaciones por el centro histórico, preparación y degustación de comida tradicional maya, recorrido de arte (murales y arte maya contemporáneo), historia musical de la resistencia, traductor de inglés y botanas tradicionales. Requiere reservación mínima 3 días antes. Punto de encuentro: Plaza Cívica.",
   fullDescriptionEn: "Noj Kaaj ('the Great Town,' today's Felipe Carrillo Puerto) holds the living memory of the Maya resistance in the heart of the Zona Maya. On this 3–4 hour experience, history isn't told — it's walked, tasted and heard, alongside the community that keeps it alive. Includes a five-station walking route through the historic center, preparation and tasting of traditional Maya food, an art tour (murals and contemporary Maya art), the music history of the resistance, an English translator and traditional appetizers. Booking at least 3 days in advance is required. Meeting point: Civic Plaza.",
   latitude: 19.57814,
@@ -516,13 +516,21 @@ const nojkaajTour = {
     notesEs: "Recorrido a pie de 3–4 horas; se recomienda calzado cómodo y protección solar.",
     notesEn: "3–4 hour walking route; comfortable shoes and sun protection recommended.",
   },
-  photos: [],
+  photos: [
+    {
+      url: "/img/lugares/noj-kaaj-ruta-de-la-resistencia.webp",
+      alt: {
+        es: "Promoción de la Ruta de la Resistencia de Noj Kaaj con visitantes, arte y música",
+        en: "Noj Kaaj Resistance Route artwork featuring visitors, art and music",
+      },
+    },
+  ],
   verified: false,
   verifiedAt: "",
   verifiedBy: "",
   verificationSourceUrls: [],
   verificationNotes: "Listing provided by the tour operator; meeting point pinned approximately at Plaza Cívica and not GPS-verified. Price ($3,500 MXN for 2), schedule and inclusions are per the operator's promotional copy — verify all details with the operator before publishing. Schedules and inclusions change — confirm all details with the operator when booking.",
-  lastUpdated: "2026-10-08",
+  lastUpdated: "2026-12-17",
   tourPage: { url: "/tours/tulum-noj-kaaj" },
 };
 
@@ -790,8 +798,8 @@ export const attractions = [
     en: "Community Tours Sian Ka’an",
   },
   description: {
-    es: "Cooperativa de turismo comunitario integrada por familias mayas de Muyil y Chunyaxché. Ofrece recorridos por los canales y lagunas de Sian Ka’an, visitas a la zona arqueológica de Muyil, kayak, observación de aves y experiencias al atardecer. Los puntos de encuentro, horarios, precios y servicios de transporte varían según la experiencia; confirmar directamente con la cooperativa. Finalista del TO DO Award 2027 y ganadora del Premio Ecuatorial 2006.",
-    en: "A community-tourism cooperative formed by Maya families from Muyil and Chunyaxché. It offers canal and lagoon excursions in Sian Ka’an, visits to the Muyil archaeological site, kayaking, birdwatching and sunset experiences. Meeting points, schedules, prices and transportation vary by experience; confirm directly with the cooperative. TO DO Award 2027 finalist and 2006 Equator Prize winner.",
+    es: "Cooperativa de turismo comunitario integrada por familias mayas de Muyil y Chunyaxché. Entre sus experiencias se encuentra el Muyil Sacred Mayan Immersion Tour, además de recorridos por canales y lagunas de Sian Ka’an, kayak, observación de aves y visitas a la zona arqueológica. Los puntos de encuentro, horarios, precios y servicios de transporte varían según la experiencia; confirmar directamente con la cooperativa. Finalista del TO DO Award 2027 y ganadora del Premio Ecuatorial 2006.",
+    en: "A community-tourism cooperative formed by Maya families from Muyil and Chunyaxché. Its experiences include the Muyil Sacred Mayan Immersion Tour, canal and lagoon excursions in Sian Ka’an, kayaking, birdwatching and visits to the archaeological site. Meeting points, schedules, prices and transportation vary by experience; confirm directly with the cooperative. TO DO Award 2027 finalist and 2006 Equator Prize winner.",
   },
   latitude: 20.0749536,
   longitude: -87.6164492,
@@ -820,8 +828,16 @@ export const attractions = [
     es: "Identidad, experiencias y contacto publicados por la cooperativa. El enlace oficial de Google Maps de su página de avistamiento de aves identifica la palapa de Muyil y proporciona las coordenadas. El TO DO Award 2027 figura como finalista en el anuncio oficial del premio; el Premio Ecuatorial 2006 está documentado por Equator Initiative. No se publican precios, salidas desde FCP ni un horario común porque varían según la experiencia.",
     en: "Identity, experiences and contact details are published by the cooperative. The official Google Maps link on its birdwatching page identifies the Muyil palapa and supplies the coordinates. TO DO Award 2027 finalist status is supported by the award's official announcement; the 2006 Equator Prize is documented by the Equator Initiative. No prices, FCP departures or shared schedule are published here because they vary by experience.",
   },
-  photos: [],
-  lastUpdated: "2026-12-15",
+  photos: [
+    {
+      url: "/img/lugares/community-tours-sian-kaan.webp",
+      alt: {
+        es: "Portada del Muyil Sacred Mayan Immersion Tour de Community Tours Sian Ka’an",
+        en: "Community Tours Sian Ka’an’s Muyil Sacred Mayan Immersion Tour cover",
+      },
+    },
+  ],
+  lastUpdated: "2026-12-17",
 },
 {
   id: "laguna-muyil-flotador-sian-kaan",
@@ -832,8 +848,8 @@ export const attractions = [
     en: "Muyil Lagoon — Maya Canal Float (Sian Ka'an)",
   },
   description: {
-    es: "El famoso 'río lento' de Sian Ka'an: camino de maderas a través de la selva, lancha comunitaria cruzando la laguna y flotación con chaleco por un canal maya de ~500 m entre manglares. Operado por guías de la comunidad de Muyil (2–3 h en total); apto para niños, con estacionamiento de pago. Llevar efectivo, repelente biodegradable y calzado acuático; salidas tempranas para aves y agua calmada. Precios indicativos de tours en listados de guías 2026: MXN 1,370–9,041 por persona según el proveedor.",
-    en: "The famous Sian Ka'an 'lazy river': boardwalk through the forest, a community boat across the lagoon, and a life-vest float down a ~500 m ancient Maya canal through mangroves. Run by Muyil community guides (2–3 h total); suitable for children, with paid parking. Bring cash, biodegradable repellent and water shoes; early departures for birds and calm water. Indicative tour prices from 2026 guide listings: MXN 1,370–9,041 per person depending on the provider.",
+    es: "Experiencia comunitaria en Sian Ka’an que combina un paseo en lancha por la laguna Muyil con flotación con chaleco por un antiguo canal maya entre manglares. Es operada por guías de la comunidad de Muyil. Confirmar punto de encuentro, duración, horario, inclusiones y precio vigente directamente con los guías comunitarios.",
+    en: "A community-guided Sian Ka’an experience combining a boat ride across Muyil Lagoon with a life-vest float through an ancient Maya canal surrounded by mangroves. It is operated by Muyil community guides. Confirm the meeting point, duration, departure time, inclusions and current price directly with the community guides.",
   },
   latitude: 20.075430216446623,
   longitude: -87.5991864150835,
@@ -858,7 +874,16 @@ export const attractions = [
     es: "La experiencia está documentada por fuentes turísticas regionales y la comunidad de Muyil como operador; las coordenadas corresponden al pin de Google Maps proporcionado por el usuario y los precios son indicativos de listados de guías 2026 (getyourguide.com) — confirmar tarifas comunitarias vigentes, horarios y estacionamiento con los guías locales.",
     en: "The experience is documented by regional tourism sources with Muyil community as operator; coordinates are the user-provided Google Maps pin and prices are indicative from 2026 guide listings (getyourguide.com) — confirm current community fees, schedules and parking with local guides.",
   },
-  lastUpdated: "2026-10-13",
+  photos: [
+    {
+      url: "/img/lugares/laguna-muyil-flotador-sian-kaan.webp",
+      alt: {
+        es: "Portada del recorrido Sacred Caribbean Paradise por el canal maya de Muyil",
+        en: "Sacred Caribbean Paradise tour cover for Muyil’s Maya canal",
+      },
+    },
+  ],
+  lastUpdated: "2026-12-17",
 },
 {
   id: "reserva-much-kanan-kaax-siijil-noh-ha",
@@ -869,8 +894,8 @@ export const attractions = [
     en: "Much Kanan K'áax Community Reserve / Síijil Noh Ha Ecolodges",
   },
   description: {
-    es: "Reserva ejidal de ~1,230 hectáreas administrada por familias mayas, a unos 10 km de Felipe Carrillo Puerto (comunidad de Tres Reyes). Las actividades incluyen kayak por la laguna Siijil Noh Ha, natación en un cenote a cielo abierto, ciclismo de montaña por senderos, caminatas bajo la selva y observación de aves de las especies que habitan la laguna. También se ofrecen cabañas rústicas con alimentos incluidos, baños de temazcal y comida yucateca casera. Conviene reservar con anticipación; se agradece algo de español.",
-    en: "~1,230-hectare ejidal reserve run by Maya families, about 10 km from Felipe Carrillo Puerto (Tres Reyes community). Activities include kayaking on the Siijil Noh Ha lagoon, swimming in an open-air cenote, mountain biking on trails, walking under the jungle canopy, and birdwatching for the species that inhabit the lagoon. Rustic cabins with meals included, temazcal baths and home-cooked Yucatecan food are also offered. Book ahead; a little Spanish goes a long way.",
+    es: "Reserva ejidal administrada por familias mayas cerca de Felipe Carrillo Puerto. Ofrece kayak en la laguna Síijil Noh Ha, natación en un cenote a cielo abierto, caminatas, ciclismo de montaña y observación de aves, además de cabañas rústicas, comida yucateca y temazcal. Reservar con anticipación y confirmar disponibilidad, acceso y condiciones con la comunidad.",
+    en: "An ejidal reserve managed by Maya families near Felipe Carrillo Puerto. It offers kayaking on Síijil Noh Ha Lagoon, swimming in an open-air cenote, walking, mountain biking and birdwatching, as well as rustic cabins, Yucatecan meals and temazcal. Book ahead and confirm availability, access and conditions with the community.",
   },
   latitude: 19.47736416825571,
   longitude: -88.05465239979497,
@@ -893,7 +918,16 @@ export const attractions = [
     es: "Reserva documentada en el circuito de turismo comunitario Maya Ka'an como 'Kayak en la laguna Siijil Noh Ha'; las coordenadas corresponden al pin de Google Maps proporcionado por el usuario (área de Tres Reyes) y requieren verificación GPS en campo. Teléfono, WhatsApp y correo principales proporcionados por la reserva; contactos adicionales que ella misma publicita: celular (+52) 983 211 3346, oficina (983) 834 0525, correo ejidofcp@gmail.com.",
     en: "Reserve documented in the Maya Ka'an community tourism circuit as 'Kayak en la laguna Siijil Noh Ha'; coordinates are the user-provided Google Maps pin (Tres Reyes area) and require GPS field verification. Primary phone, WhatsApp and email provided by the reserve; additional contacts it advertises: cell (+52) 983 211 3346, office (983) 834 0525, email ejidofcp@gmail.com.",
   },
-  lastUpdated: "2026-10-13",
+  photos: [
+    {
+      url: "/img/lugares/reserva-much-kanan-kaax-siijil-noh-ha.webp",
+      alt: {
+        es: "Kayaks de colores y palapas junto a la laguna Síijil Noh Ha",
+        en: "Colorful kayaks and palapas beside Síijil Noh Ha Lagoon",
+      },
+    },
+  ],
+  lastUpdated: "2026-12-17",
 },
 {
   id: "museo-de-la-guerra-de-castas-tihosuco",
@@ -949,8 +983,8 @@ export const attractions = [
     en: "Cave of the Hanging Snakes (Kantemó)",
   },
   description: {
-    es: "Al atardecer cientos de murciélagos salen de la cueva mientras culebras colgadas del techo los cazan en pleno vuelo — uno de los espectáculos naturales más singulares de la península. La visita comunitaria con guía local es apta para niños. Se llega por camino de terracería — se recomienda tour comunitario o vehículo de alta clearance. Llevar linterna y efectivo.",
-    en: "At dusk hundreds of bats leave the cave while snakes hanging from the ceiling snatch them mid-flight — one of the most singular natural spectacles on the peninsula. The community visit with a local guide is suitable for children. It is reached by dirt road — a community tour or high-clearance vehicle is recommended. Bring a flashlight and cash.",
+    es: "Tour comunitario por la cueva de Kantemó, conocida por las culebras que se cuelgan del techo para cazar murciélagos al atardecer. La visita guiada permite conocer este comportamiento natural y el entorno de la cueva. Confirmar horario y acceso con la comunidad; llevar linterna y efectivo.",
+    en: "A community tour of Kantemó Cave, known for snakes that hang from the ceiling to hunt bats at dusk. A local guide introduces visitors to this natural behavior and the cave environment. Confirm the schedule and access with the community; bring a flashlight and cash.",
   },
   latitude: 19.930927203434074,
   longitude: -88.80595612150825,
@@ -974,7 +1008,16 @@ export const attractions = [
     es: "Atracción documentada por el programa Maya Ka'an como tour comunitario de Kantemó; las coordenadas corresponden al pin de Google Maps proporcionado por el usuario y el punto exacto de la cueva debe confirmarse con el guía local. Contactos proporcionados por la comunidad: WhatsApp +52 997 977 8387 (enlace limpio wa.me/529979778387) y Facebook facebook.com/KantemoPrincipal. No publicar indicaciones hasta verificar acceso y coordenadas.",
     en: "Attraction documented by the Maya Ka'an program as a Kantemó community tour; coordinates are the user-provided Google Maps pin and the exact cave point must be confirmed with the local guide. Contacts provided by the community: WhatsApp +52 997 977 8387 (clean wa.me/529979778387 link) and Facebook facebook.com/KantemoPrincipal. Do not publish directions until access and coordinates are verified.",
   },
-  lastUpdated: "2026-10-13",
+  photos: [
+    {
+      url: "/img/lugares/kantemo-cueva-serpientes-colgantes.webp",
+      alt: {
+        es: "Persona con casco dentro de la cueva de Kantemó",
+        en: "Helmeted visitor inside Kantemó Cave",
+      },
+    },
+  ],
+  lastUpdated: "2026-12-17",
 },
   {
     id: "casa-saastal",

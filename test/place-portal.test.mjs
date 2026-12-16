@@ -409,6 +409,10 @@ test("place portal share link: copies the canonical /?lugar=<id> deep link (user
   assert.match(source, /enlace copiado/, "ES copied feedback");
   assert.match(source, /link copied/, "EN copied feedback");
   assert.match(source, /useState\(false\)/, "transient copied state");
+  const lastUpdated = source.indexOf("{view.lastUpdated && (");
+  const share = source.indexOf('<div className="place-portal__share">');
+  const articleEnd = source.indexOf("</article>");
+  assert.ok(lastUpdated > -1 && share > lastUpdated && share < articleEnd, "share action sits at the bottom of the place card");
 });
 
 test("place photos are a swipeable scroll-snap carousel (user directive)", () => {

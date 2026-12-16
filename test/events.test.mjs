@@ -785,6 +785,13 @@ test("the tours index lists every tour experience (user directive)", () => {
   assert.match(page, /lugar=\$\{tour\.id\}/, "falls back to the place deep link");
   assert.match(page, /import services from "\.\.\/services\.mjs";/, "experiences come from services.mjs");
   assert.match(page, /service\.tour === true/, "only tour-flagged services are listed");
+  assert.match(page, /const photo = tour\.photos\?\.\[0\]/, "place-backed tours use their first supplied photo");
+  assert.match(page, /className="service-card__media"/, "tour cards share the healing-experience image treatment");
+  assert.match(page, /loading="lazy"/, "card images are lazy loaded");
+  assert.match(page, /decoding="async"/, "card images decode asynchronously");
+  const css = read("../app/style.css");
+  const actionRule = css.match(/\.service-actions a \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(actionRule, /min-height:\s*44px/, "tour and experience actions meet the mobile tap-target minimum");
 });
 
 test("homepage section order (user directive v7): the owner order", () => {

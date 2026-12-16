@@ -1,8 +1,8 @@
 {
   "id": "community-tours-sian-kaan",
   "description": {
-    "es": "Cooperativa de turismo comunitario integrada por familias mayas de Muyil y Chunyaxché. Ofrece recorridos por los canales y lagunas de Sian Ka’an, visitas a la zona arqueológica de Muyil, kayak, observación de aves y experiencias al atardecer. Los puntos de encuentro, horarios, precios y servicios de transporte varían según la experiencia; confirmar directamente con la cooperativa. Finalista del TO DO Award 2027 y ganadora del Premio Ecuatorial 2006.",
-    "en": "A community-tourism cooperative formed by Maya families from Muyil and Chunyaxché. It offers canal and lagoon excursions in Sian Ka’an, visits to the Muyil archaeological site, kayaking, birdwatching and sunset experiences. Meeting points, schedules, prices and transportation vary by experience; confirm directly with the cooperative. TO DO Award 2027 finalist and 2006 Equator Prize winner."
+    "es": "Cooperativa de turismo comunitario integrada por familias mayas de Muyil y Chunyaxché. Entre sus experiencias se encuentra el Muyil Sacred Mayan Immersion Tour, además de recorridos por canales y lagunas de Sian Ka’an, kayak, observación de aves y visitas a la zona arqueológica. Los puntos de encuentro, horarios, precios y servicios de transporte varían según la experiencia; confirmar directamente con la cooperativa. Finalista del TO DO Award 2027 y ganadora del Premio Ecuatorial 2006.",
+    "en": "A community-tourism cooperative formed by Maya families from Muyil and Chunyaxché. Its experiences include the Muyil Sacred Mayan Immersion Tour, canal and lagoon excursions in Sian Ka’an, kayaking, birdwatching and visits to the archaeological site. Meeting points, schedules, prices and transportation vary by experience; confirm directly with the cooperative. TO DO Award 2027 finalist and 2006 Equator Prize winner."
   },
   "directionsUrl": "https://maps.app.goo.gl/zwBbFbrqWQ1WxmPx6",
   "address": {
@@ -27,6 +27,14 @@
     "es": "Identidad, experiencias y contacto publicados por la cooperativa. El enlace oficial de Google Maps de su página de avistamiento de aves identifica la palapa de Muyil y proporciona las coordenadas. El TO DO Award 2027 figura como finalista en el anuncio oficial del premio; el Premio Ecuatorial 2006 está documentado por Equator Initiative. No se publican precios, salidas desde FCP ni un horario común porque varían según la experiencia.",
     "en": "Identity, experiences and contact details are published by the cooperative. The official Google Maps link on its birdwatching page identifies the Muyil palapa and supplies the coordinates. TO DO Award 2027 finalist status is supported by the award's official announcement; the 2006 Equator Prize is documented by the Equator Initiative. No prices, FCP departures or shared schedule are published here because they vary by experience."
   },
-  "photos": [],
-  "lastUpdated": "2026-12-15"
+  "photos": [
+    {
+      "url": "/img/lugares/community-tours-sian-kaan.webp",
+      "alt": {
+        "es": "Portada del Muyil Sacred Mayan Immersion Tour de Community Tours Sian Ka’an",
+        "en": "Community Tours Sian Ka’an’s Muyil Sacred Mayan Immersion Tour cover"
+      }
+    }
+  ],
+  "lastUpdated": "2026-12-17"
 }

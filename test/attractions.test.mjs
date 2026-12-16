@@ -493,8 +493,36 @@ test("Community Tours Sian Ka'an is a sourced bilingual tour operator, not a pri
   assert.equal("priceLevel" in tour, false, "prices stay on the operator's experience pages");
   assert.doesNotMatch(tour.description.es, /MXN|salidas desde FCP/i);
   assert.doesNotMatch(tour.description.en, /MXN|FCP departures/i);
-  assert.deepEqual(tour.photos, []);
+  assert.equal(tour.photos.length, 1);
+  assert.equal(tour.photos[0].url, "/img/lugares/community-tours-sian-kaan.webp");
+  assert.ok(tour.photos[0].alt.es && tour.photos[0].alt.en, "bilingual tour-card alt text");
   assert.ok(tour.verificationSourceUrls.includes("https://www.equatorinitiative.org/2017/05/28/community-tours-sian-kaan-ctsk/"));
-  assert.equal(tour.lastUpdated, "2026-12-15");
+  assert.equal(tour.lastUpdated, "2026-12-17");
   assert.equal(filterAttractions("tours").filter(({ id }) => id === tour.id).length, 1);
+});
+
+
+test("requested tour cards have bilingual descriptions and their five supplied images", () => {
+  const expectedPhotos = new Map([
+    ["noj-kaaj-ruta-de-la-resistencia", "/img/lugares/noj-kaaj-ruta-de-la-resistencia.webp"],
+    ["community-tours-sian-kaan", "/img/lugares/community-tours-sian-kaan.webp"],
+    ["laguna-muyil-flotador-sian-kaan", "/img/lugares/laguna-muyil-flotador-sian-kaan.webp"],
+    ["reserva-much-kanan-kaax-siijil-noh-ha", "/img/lugares/reserva-much-kanan-kaax-siijil-noh-ha.webp"],
+    ["kantemo-cueva-de-las-serpientes-colgantes", "/img/lugares/kantemo-cueva-serpientes-colgantes.webp"],
+  ]);
+  const requestedIds = [...expectedPhotos.keys()];
+
+  for (const id of requestedIds) {
+    const place = attractions.find((entry) => entry.id === id);
+    assert.ok(place, `${id}: committed tour record`);
+    assert.ok(place.description.es.trim(), `${id}: Spanish card description`);
+    assert.ok(place.description.en.trim(), `${id}: English card description`);
+    assert.notEqual(place.description.es, place.description.en, `${id}: descriptions are localized`);
+  }
+
+  for (const [id, url] of expectedPhotos) {
+    const place = attractions.find((entry) => entry.id === id);
+    assert.equal(place.photos?.[0]?.url, url, `${id}: supplied tour image is wired`);
+    assert.ok(place.photos[0].alt.es && place.photos[0].alt.en, `${id}: bilingual image alt`);
+  }
 });

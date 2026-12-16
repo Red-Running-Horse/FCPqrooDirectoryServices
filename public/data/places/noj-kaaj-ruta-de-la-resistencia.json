@@ -2,8 +2,8 @@
   "id": "noj-kaaj-ruta-de-la-resistencia",
   "nameEs": "Noj Kaaj — Ruta de la Resistencia",
   "nameEn": "Noj Kaaj — Resistance Route",
-  "shortDescriptionEs": "Caminata histórica de 5 estaciones por el centro de Felipe Carrillo Puerto: comida tradicional maya, arte, música y testimonios, con traductor de inglés.",
-  "shortDescriptionEn": "Five-station historical walking tour through downtown Felipe Carrillo Puerto: traditional Maya food, art, music and testimonies, with an English translator.",
+  "shortDescriptionEs": "Caminata comunitaria de cinco estaciones por el centro histórico de Felipe Carrillo Puerto que conecta la memoria de la resistencia maya con comida tradicional, arte, música y testimonios locales. Incluye traducción al inglés; requiere reservación con al menos tres días de anticipación.",
+  "shortDescriptionEn": "A five-station community walk through downtown Felipe Carrillo Puerto connecting the living memory of Maya resistance with traditional food, art, music and local testimonies. English translation is included; book at least three days in advance.",
   "fullDescriptionEs": "Noj Kaaj («la Gran Ciudad», hoy Felipe Carrillo Puerto) guarda la memoria viva de la resistencia maya en el corazón de la Zona Maya. En este recorrido de 3–4 horas la historia no se cuenta: se camina, se saborea y se escucha, junto a la comunidad que la mantiene viva. Incluye recorrido a pie de cinco estaciones por el centro histórico, preparación y degustación de comida tradicional maya, recorrido de arte (murales y arte maya contemporáneo), historia musical de la resistencia, traductor de inglés y botanas tradicionales. Requiere reservación mínima 3 días antes. Punto de encuentro: Plaza Cívica.",
   "fullDescriptionEn": "Noj Kaaj ('the Great Town,' today's Felipe Carrillo Puerto) holds the living memory of the Maya resistance in the heart of the Zona Maya. On this 3–4 hour experience, history isn't told — it's walked, tasted and heard, alongside the community that keeps it alive. Includes a five-station walking route through the historic center, preparation and tasting of traditional Maya food, an art tour (murals and contemporary Maya art), the music history of the resistance, an English translator and traditional appetizers. Booking at least 3 days in advance is required. Meeting point: Civic Plaza.",
   "coordinateSource": "Approximate meeting point (Plaza Cívica); not GPS-verified",
@@ -94,19 +94,27 @@
     "notesEs": "Recorrido a pie de 3–4 horas; se recomienda calzado cómodo y protección solar.",
     "notesEn": "3–4 hour walking route; comfortable shoes and sun protection recommended."
   },
-  "photos": [],
+  "photos": [
+    {
+      "url": "/img/lugares/noj-kaaj-ruta-de-la-resistencia.webp",
+      "alt": {
+        "es": "Promoción de la Ruta de la Resistencia de Noj Kaaj con visitantes, arte y música",
+        "en": "Noj Kaaj Resistance Route artwork featuring visitors, art and music"
+      }
+    }
+  ],
   "verified": false,
   "verifiedAt": "",
   "verifiedBy": "",
   "verificationSourceUrls": [],
   "verificationNotes": "Listing provided by the tour operator; meeting point pinned approximately at Plaza Cívica and not GPS-verified. Price ($3,500 MXN for 2), schedule and inclusions are per the operator's promotional copy — verify all details with the operator before publishing. Schedules and inclusions change — confirm all details with the operator when booking.",
-  "lastUpdated": "2026-10-08",
+  "lastUpdated": "2026-12-17",
   "tourPage": {
     "url": "/tours/tulum-noj-kaaj"
   },
   "description": {
-    "es": "Caminata histórica de 5 estaciones por el centro de Felipe Carrillo Puerto: comida tradicional maya, arte, música y testimonios, con traductor de inglés.",
-    "en": "Five-station historical walking tour through downtown Felipe Carrillo Puerto: traditional Maya food, art, music and testimonies, with an English translator."
+    "es": "Caminata comunitaria de cinco estaciones por el centro histórico de Felipe Carrillo Puerto que conecta la memoria de la resistencia maya con comida tradicional, arte, música y testimonios locales. Incluye traducción al inglés; requiere reservación con al menos tres días de anticipación.",
+    "en": "A five-station community walk through downtown Felipe Carrillo Puerto connecting the living memory of Maya resistance with traditional food, art, music and local testimonies. English translation is included; book at least three days in advance."
   },
   "address": {
     "es": "Punto de encuentro: Plaza Cívica (Parque de las Palapas), Centro, Felipe Carrillo Puerto, Quintana Roo",

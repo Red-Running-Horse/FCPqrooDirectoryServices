@@ -42,8 +42,18 @@ export default function Tours() {
       <ul className="services-list">
         {tours.map((tour) => {
           const href = tour.tourPage?.url ?? `/?lugar=${tour.id}`;
+          const photo = tour.photos?.[0];
           return (
             <li key={tour.id} className="service-card" id={tour.id}>
+              {photo && (
+                <img
+                  className="service-card__media"
+                  src={photo.url}
+                  alt={`${photo.alt.es} / ${photo.alt.en}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <div className="service-card__body">
                 <h2 style={{ margin: "0.2rem 0 0.4rem", fontSize: "1.2rem" }}>
                   <span className="l10n-es">{tour.name.es}</span>

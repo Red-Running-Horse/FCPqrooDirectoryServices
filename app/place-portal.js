@@ -131,21 +131,6 @@ export default function PlacePortal({
               )}
             </div>
           )}
-          <div className="place-portal__share">
-            <button type="button" className="place-portal__offline-btn" onClick={copyPlaceLink}>
-              {linkCopied ? (
-                <>
-                  <span className="l10n-es">enlace copiado ✓</span>
-                  <span className="l10n-en">link copied ✓</span>
-                </>
-              ) : (
-                <>
-                  <span className="l10n-es">copiar enlace</span>
-                  <span className="l10n-en">copy link</span>
-                </>
-              )}
-            </button>
-          </div>
           {onToggleSave && (
             <div className="place-portal__offline-bar">
               {isSaved ? (
@@ -257,6 +242,21 @@ export default function PlacePortal({
               <strong>{view.lastUpdatedLabel}:</strong> <time dateTime={view.lastUpdated}>{view.lastUpdated}</time>
             </p>
           )}
+          <div className="place-portal__share">
+            <button type="button" className="place-portal__offline-btn" onClick={copyPlaceLink}>
+              {linkCopied ? (
+                <>
+                  <span className="l10n-es">enlace copiado ✓</span>
+                  <span className="l10n-en">link copied ✓</span>
+                </>
+              ) : (
+                <>
+                  <span className="l10n-es">copiar enlace</span>
+                  <span className="l10n-en">copy link</span>
+                </>
+              )}
+            </button>
+          </div>
         </article>
       )}
     </section>

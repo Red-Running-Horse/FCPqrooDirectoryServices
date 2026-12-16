@@ -834,6 +834,10 @@ p {
   color: #5c4d42;
 }
 
+.place-portal__share {
+  margin-top: 0.75rem;
+}
+
 .place-portal__subheading {
   margin: 0 0 0.25rem;
   font-size: 0.9rem;
@@ -1840,7 +1844,9 @@ p {
 }
 
 .service-actions a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.35rem 0.95rem;
   border-radius: 999px;
   border: 2px solid #92400e;
