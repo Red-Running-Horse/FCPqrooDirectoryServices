@@ -1,5 +1,27 @@
 # FCPqrooDirectoryServices
 
+## Project overview
+
+FCPqroo.MX is a public-facing bilingual business directory and offline map for
+Felipe Carrillo Puerto, Quintana Roo. Its current presentation emphasizes
+tourism and Indigenous activities, although the directory model supports broader
+community and business applications.
+
+The broader system is designed around independently powered nodes hosting
+manually updated copies of the static site. People can connect directly to an
+available node to browse or download its local copy without depending on
+internet access. Website content is not updated, synchronized or transmitted
+over Meshtastic.
+
+Private Sol-Kin/Fedi functionality is intended to use the mesh network only for
+transactions and messages. This private layer is separate from the public
+directory interface.
+
+This repository contains the public static Next.js website. The private
+Sol-Kin/Fedi functionality and node deployment architecture are separate
+components and are not represented as functionality already shipped by this
+repository.
+
 Spanish-first, bilingual (ES/EN) tourist map for Felipe Carrillo Puerto, Quintana Roo. The map
 has no external basemap: it draws the regional highways from `public/regional-highways.geojson`
 over a warm cream background, with terracotta roads on a cream casing and dark-brown road labels
