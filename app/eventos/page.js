@@ -41,15 +41,17 @@ const card = {
 
 const meta = { margin: "0.3rem 0", fontSize: "0.88rem", color: "var(--charcoal-soft)" };
 
-// Flyer image: one fixed 3:2 box so the layout never shifts while the image
-// decodes (CLS); object-fit crops portrait/landscape flyers to the box.
-const flyerImage = {
+// Flyer image: a fixed aspect-ratio box reserves space before decode (CLS).
+// Landscape flyers keep the shared 3:2 crop; a portrait flyer can declare its
+// exact source ratio so dates and lettering are not cropped away.
+const DEFAULT_FLYER_ASPECT_RATIO = "3 / 2";
+const flyerImage = (event) => ({
   display: "block",
   width: "100%",
-  aspectRatio: "3 / 2",
+  aspectRatio: event.image?.aspectRatio ?? DEFAULT_FLYER_ASPECT_RATIO,
   objectFit: "cover",
   borderRadius: "8px",
-};
+});
 
 // A bilingual value renders through the shared gated renderer (see l10n.js):
 // both variants ship in the HTML, CSS shows only the active language.
@@ -106,14 +108,14 @@ function EventEntry({ event }) {
               {imageAltDiffers ? (
                 <>
                   <span className="l10n-es">
-                    <img src={imageEs.url} alt={imageEs.alt} loading="lazy" decoding="async" style={flyerImage} />
+                    <img src={imageEs.url} alt={imageEs.alt} loading="lazy" decoding="async" style={flyerImage(event)} />
                   </span>
                   <span className="l10n-en">
-                    <img src={imageEn.url} alt={imageEn.alt} loading="lazy" decoding="async" style={flyerImage} />
+                    <img src={imageEn.url} alt={imageEn.alt} loading="lazy" decoding="async" style={flyerImage(event)} />
                   </span>
                 </>
               ) : (
-                <img src={imageEs.url} alt={imageEs.alt} loading="lazy" decoding="async" style={flyerImage} />
+                <img src={imageEs.url} alt={imageEs.alt} loading="lazy" decoding="async" style={flyerImage(event)} />
               )}
             </div>
           )}

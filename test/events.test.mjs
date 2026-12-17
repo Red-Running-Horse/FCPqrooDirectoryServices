@@ -7,6 +7,7 @@ import { UI_TEXT } from "../app/i18n.mjs";
 import {
   entryKind,
   eventChipDate,
+  eventEndMs,
   eventImage,
   eventJsonLd,
   eventMarkerPosition,
@@ -66,7 +67,7 @@ test("events data validates: required bilingual fields, venue references, catego
     assert.ok(eventStartMs(event) !== null, `${event.id}: startAt must parse`);
     if (event.endAt) {
       assert.ok(parseCancunDateTime(event.endAt) !== null, `${event.id}: endAt must parse`);
-      assert.ok(parseCancunDateTime(event.endAt) >= eventStartMs(event), `${event.id}: endAt must not precede startAt`);
+      assert.ok(eventEndMs(event) >= eventStartMs(event), `${event.id}: effective end must not precede startAt`);
     }
 
     assert.ok(event.venue && typeof event.venue === "object", `${event.id}: venue required`);
@@ -326,9 +327,9 @@ test("/eventos renders the optional flyer behind the CSS language gate, with a C
   const page = read("../app/eventos/page.js");
   assert.match(page, /eventImage\(event, "es"\)/, "the localized image drives the render");
   assert.match(page, /imageAltDiffers/, "identical alts render once, ungated (L10n rule)");
-  // Bilingual alt: the gated spans wrap the <img>; a fixed 3:2 box reserves
-  // space before decode (CLS), flyers crop rather than stretch, and the
-  // image lazy-loads.
+  // Bilingual alt: the gated spans wrap the <img>; a fixed aspect-ratio box
+  // reserves space before decode (CLS). The shared default is 3:2, while an
+  // exact portrait ratio can preserve the whole flyer without stretching it.
   assert.match(page, /<span className="l10n-es">\s*<img/s);
   assert.match(page, /<span className="l10n-en">\s*<img/s);
   assert.doesNotMatch(
@@ -336,8 +337,9 @@ test("/eventos renders the optional flyer behind the CSS language gate, with a C
     /className="l10n-(?:es|en)"[^>]*style=/,
     "no inline display on the gated spans — inline style would override the CSS language gate",
   );
-  assert.match(page, /aspectRatio:\s*"3 \/ 2"/, "fixed aspect-ratio box (the CLS guard)");
-  assert.match(page, /objectFit:\s*"cover"/, "flyers crop to the box, never stretch");
+  assert.match(page, /DEFAULT_FLYER_ASPECT_RATIO = "3 \/ 2"/, "the default CLS-safe box remains 3:2");
+  assert.match(page, /event\.image\?\.aspectRatio \?\? DEFAULT_FLYER_ASPECT_RATIO/, "an exact source ratio can protect portrait flyers");
+  assert.match(page, /objectFit:\s*"cover"/, "flyers fit their box, never stretch");
   assert.match(page, /loading="lazy"/);
   assert.match(page, /decoding="async"/);
 });
@@ -803,3 +805,28 @@ test("homepage section order (user directive v7): the owner order", () => {
   assert.equal(map.split("{renderCategoryFilters(").length - 1, 2, "filters render twice");
 });
 
+
+
+test("Ruta del Jaguar is a sourced bilingual 12K event with the organizer's flyer and pin", () => {
+  const race = events.find((event) => event.id === "ruta-del-jaguar-fin-de-ano-2026");
+  assert.ok(race, "the year-end race is committed");
+  assert.equal(entryKind(race), "event", "it is an event, not an offer or promotion");
+  assert.equal(race.startAt, "2026-12-31T07:00:00-05:00");
+  assert.equal(race.endAt, "2026-12-31", "no finish time is invented; remain listed through the event day");
+  assert.match(race.title.es, /Ruta del Jaguar/);
+  assert.match(race.title.en, /Jaguar Route/);
+  assert.match(race.description.es, /Un kilómetro por cada mes del año/);
+  assert.match(race.description.en, /One kilometre for each month of the year/);
+  assert.equal(race.venue.latitude, 19.58386111111111);
+  assert.equal(race.venue.longitude, -88.03030555555556);
+  assert.deepEqual(eventMarkerPosition(race, placesById), [19.58386111111111, -88.03030555555556]);
+  assert.equal(race.image.url, "/img/eventos/ruta-del-jaguar-fin-de-ano-2026.webp");
+  assert.equal(race.image.aspectRatio, "526 / 934", "the complete portrait flyer is preserved");
+  assert.ok(race.image.alt.es && race.image.alt.en, "bilingual flyer alt text");
+  assert.equal(race.cost, undefined, "no fee is invented");
+  assert.equal(race.promoted, undefined, "no paid promotion is implied");
+  assert.equal(race.sourceUrl, "https://www.facebook.com/share/p/1E92YFJYHG/");
+  assert.ok(isUpcomingEvent(race, Date.parse("2026-12-31T17:00:00Z")), "listed during the race morning");
+  assert.ok(isUpcomingEvent(race, Date.parse("2027-01-01T04:59:59.999Z")), "listed through the end of December 31 in Cancun");
+  assert.equal(isUpcomingEvent(race, Date.parse("2027-01-01T05:00:00Z")), false, "expires when December 31 ends in Cancun");
+});

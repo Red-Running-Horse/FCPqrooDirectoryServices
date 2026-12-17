@@ -234,6 +234,42 @@ const events = [
     status: "published",
     lastUpdated: "2026-12-06",
   },
+  {
+    id: "ruta-del-jaguar-fin-de-ano-2026",
+    title: {
+      es: "Ruta del Jaguar — Carrera Recreativa Fin de Año 12K",
+      en: "Jaguar Route — New Year's Eve 12K Fun Run",
+    },
+    description: {
+      es: "Despide 2026 y recibe 2027 con la tradicional carrera recreativa Ruta del Jaguar: El Reto 12K. Un kilómetro por cada mes del año, con salida a las 07:00 frente al Tecnológico de Felipe Carrillo Puerto. Corre, disfruta y recibe el año nuevo con energía. La convocatoria no publica costo ni registro; confirma los detalles con los organizadores.",
+      en: "Say goodbye to 2026 and welcome 2027 at the traditional Jaguar Route New Year's Eve 12K. One kilometre for each month of the year, starting at 07:00 in front of the Felipe Carrillo Puerto Institute of Technology. Run, enjoy and start the new year with energy. The announcement does not publish a fee or registration details; confirm with the organizers.",
+    },
+    startAt: "2026-12-31T07:00:00-05:00",
+    // No finish time was published. The date-only end keeps the listing visible
+    // through the event day; it is not a claim about when the race ends.
+    endAt: "2026-12-31",
+    venue: {
+      name: {
+        es: "Frente al Instituto Tecnológico de Felipe Carrillo Puerto",
+        en: "In front of the Felipe Carrillo Puerto Institute of Technology",
+      },
+      latitude: 19.58386111111111,
+      longitude: -88.03030555555556,
+    },
+    category: "culture",
+    image: {
+      url: "/img/eventos/ruta-del-jaguar-fin-de-ano-2026.webp",
+      aspectRatio: "526 / 934",
+      alt: {
+        es: "Cartel de la carrera recreativa Ruta del Jaguar Fin de Año 12K del 31 de diciembre",
+        en: "Poster for the Jaguar Route New Year's Eve 12K Fun Run on December 31",
+      },
+    },
+    contactNote: "Organizer-supplied event brief and flyer received December 2026. Source: Noj Kaaj Santa Cruz X-Balam Nai / Running Carrillo Puerto Facebook announcement. The supplied DMS coordinates 19°35'01.9\"N 88°01'49.1\"W convert to 19.58386111111111, -88.03030555555556 and match the Tecnológico area. No fee, registration link, route map or finish time was supplied.",
+    sourceUrl: "https://www.facebook.com/share/p/1E92YFJYHG/",
+    status: "published",
+    lastUpdated: "2026-12-18",
+  },
 ];
 
 // ---- Build-time guard: never more than MAX_PROMOTED sponsored events ----
