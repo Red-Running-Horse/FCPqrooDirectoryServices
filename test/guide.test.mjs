@@ -73,8 +73,8 @@ test("place mentions deep-link into the map with verified ids", () => {
 });
 
 test("external links are sanitized (new tab, noopener) and internal ones same-tab", () => {
-  const externals = page.match(/<a\s+href="https?:\/\/[^>]*>/g) ?? [];
-  assert.ok(externals.length >= 2, "Booking + Selva Morena site links");
+  const externals = page.match(/<a\b[^>]*href="https?:\/\/[^>]*>/g) ?? [];
+  assert.ok(externals.length >= 2, "external sites and the shared map-link component");
   for (const tag of externals) {
     assert.match(tag, /target="_blank"/, `${tag} opens a new tab`);
     assert.match(tag, /rel="noopener noreferrer"/, `${tag} drops the opener`);
@@ -117,7 +117,7 @@ function webpSize(url) {
 test("guide images: lazy, sized, bilingual alt, rounded like the cards, on disk", () => {
   const imgs = page.match(/<img[\s\S]*?\/>/g) ?? [];
   const guideImgs = imgs.filter((tag) => tag.includes('src="/img/guia/'));
-  assert.equal(guideImgs.length, 2, "exactly two tasteful additions (max 3)");
+  assert.equal(guideImgs.length, 4, "two visitor-guide images plus the Playa route map and FCP terminal");
 
   const figure = theme.match(/\.guide-figure img\s*\{([^}]*)\}/)?.[1];
   assert.match(figure, /border-radius:\s*var\(--radius-card\)/, "corners match the cards");
@@ -136,7 +136,61 @@ test("guide images: lazy, sized, bilingual alt, rounded like the cards, on disk"
     assert.equal(width, actual.width, `${src} width attr matches the file`);
     assert.equal(height, actual.height, `${src} height attr matches the file`);
     assert.ok(actual.width <= 1200, `${src} ~1200px wide or narrower`);
+    assert.ok(statSync(new URL(`../public${src}`, import.meta.url)).size <= 250_000, `${src} stays within the 250 KB guide-image budget`);
   }
+});
+
+test("complete door-to-door chapter: eleven sections, direct maps and verification limits", () => {
+  const sections = page.match(/<TransportSection\s+number=\{(\d+)\}/g) ?? [];
+  assert.equal(sections.length, 11, "all eleven PDF sections live on the webpage");
+  for (let number = 1; number <= 11; number += 1) {
+    const id = `transporte-${String(number).padStart(2, "0")}`;
+    assert.ok(page.includes(`href="#${id}"`), `${id} contents link`);
+    assert.ok(page.includes(`number={${number}}`), `${id} section component`);
+  }
+
+  const mapLinks = [
+    "https://maps.app.goo.gl/oa66tPpRXsnRp2tq8",
+    "https://maps.app.goo.gl/zuqAdXBmnZLmzczV9",
+    "https://www.google.com/maps/dir/?api=1&origin=20.62267152878581,-87.07517192296496&destination=20.626859745504778,-87.08425375966083&travelmode=walking",
+    "https://www.google.com/maps/dir/?api=1&origin=20.62937,-87.07427&destination=20.626859745504778,-87.08425375966083&travelmode=walking",
+    "https://maps.app.goo.gl/4nnakQ9siG5vQbjo9",
+    "https://maps.app.goo.gl/7QQcZbV6J8teWY9h7",
+    "https://maps.app.goo.gl/78G9M9u1hCRv98ut7",
+  ];
+  for (const href of mapLinks) {
+    assert.ok(page.includes(href), `${href} replaces the PDF QR workflow`);
+  }
+
+  for (const coordinates of [
+    "21.0447736457381, −86.87513306308603",
+    "20.62267152878581, −87.07517192296496",
+    "20.62937, −87.07427",
+    "20.626859745504778, −87.08425375966083",
+    "20.210061155857158, −87.46669607561219",
+    "19.581804192821913, −88.04358682917619",
+  ]) {
+    assert.ok(page.includes(coordinates), `${coordinates} retained`);
+  }
+
+  assert.match(page, /La Carretera 307 es la decisión de seguridad crítica/);
+  assert.match(page, /Highway 307 is the critical safety decision/);
+  assert.match(page, /1,189\.3 m y 951\.7 segundos/);
+  assert.match(page, /1,523\.8 m y 1,219\.3 segundos/);
+  assert.match(page, /no son precio, horario ni espera máxima actuales/);
+  assert.match(page, /not a current price, timetable or maximum wait/);
+  assert.match(page, /Lista de confirmación para el mismo día/);
+  assert.match(page, /Same-day confirmation checklist/);
+  assert.match(page, /Esta página contiene la guía puerta a puerta completa/);
+  assert.match(page, /This page contains the complete door-to-door guide/);
+  assert.match(page, /Los PDF son copias opcionales/);
+  assert.match(page, /The PDFs are optional copies/);
+  assert.doesNotMatch(page, /src="[^"]*qr[^"]*"/i, "no QR-code images on the link-based webpage");
+
+  assert.match(theme, /\.guide-transport__toc[\s\S]*?position:\s*sticky/, "desktop contents rail is sticky");
+  assert.match(theme, /@media \(max-width: 35rem\)[\s\S]*?\.guide-transport__toc ol\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/, "mobile contents returns to one column");
+  assert.match(theme, /\.guide-map-link\s*\{[^}]*min-height:\s*44px/, "map links have mobile-sized targets");
+  assert.equal((page.match(/className="guide-table-hint"/g) ?? []).length, 2, "both wide tables explain mobile horizontal scrolling");
 });
 
 test("route media: click-to-play video, matching poster, and both PDF guides on disk", () => {

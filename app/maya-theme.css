@@ -175,6 +175,425 @@
   line-height: 1.5;
 }
 
+.guide-page {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+  line-height: 1.65;
+}
+
+.guide-page > :not(.guide-transport) {
+  max-width: 46rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* The Cancún–FCP chapter is a complete editorial guide, not a PDF teaser.
+   The outer paper sheet stays quiet; rules, spacing and the numbered contents
+   rail provide structure without turning every step into another card. */
+.guide-transport {
+  margin: 2.5rem auto 3rem;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--cream);
+  border-top: 1px solid var(--sand-line);
+  border-bottom: 1px solid var(--sand-line);
+}
+
+.guide-transport__hero {
+  max-width: 50rem;
+}
+
+.guide-transport__eyebrow {
+  margin: 0 0 0.8rem;
+  color: var(--terracotta);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.guide-transport__hero h3 {
+  margin: 0;
+  max-width: 44rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 4vw, 2.45rem);
+  line-height: 1.16;
+}
+
+.guide-transport__lead {
+  max-width: 43rem;
+  margin: 1.1rem 0 0;
+  font-size: 1.04rem;
+}
+
+.guide-transport__edition {
+  margin: 0.85rem 0 0;
+  color: var(--charcoal-soft);
+  font-size: 0.78rem;
+}
+
+.guide-transport .guide-route-media {
+  margin: 1.75rem 0 0;
+  padding: 1.35rem 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--sand-line);
+  border-bottom: 1px solid var(--sand-line);
+  border-radius: 0;
+}
+
+.guide-route-media h4 {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+}
+
+.guide-transport__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.guide-transport__toc {
+  min-width: 0;
+  padding-top: 1.35rem;
+}
+
+.guide-transport__toc-title {
+  margin: 0 0 0.45rem;
+  color: var(--terracotta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-transport__toc ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: transport-toc;
+}
+
+.guide-transport__toc li {
+  min-width: 0;
+  border-bottom: 1px solid var(--sand-line);
+  counter-increment: transport-toc;
+}
+
+.guide-transport__toc a {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: 0.25rem;
+  align-items: start;
+  min-height: 44px;
+  padding: 0.55rem 0.15rem;
+  color: var(--charcoal-soft);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.guide-transport__toc a::before {
+  content: counter(transport-toc, decimal-leading-zero);
+  color: var(--terracotta);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.guide-transport__toc a:hover {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.guide-transport__toc a:focus-visible,
+.guide-map-link:focus-visible,
+.guide-table-wrap:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+}
+
+.guide-transport__sections {
+  min-width: 0;
+}
+
+.guide-transport__section {
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--sand-line);
+  scroll-margin-top: 1rem;
+}
+
+.guide-transport__section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.guide-transport__section-header {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.guide-transport__number {
+  padding-top: 0.12rem;
+  color: var(--terracotta);
+  border-bottom: 2px solid var(--terracotta);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.guide-transport__section h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  line-height: 1.3;
+}
+
+.guide-transport__section h5 {
+  margin: 1.25rem 0 0.55rem;
+  color: var(--terracotta);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.guide-transport__section p {
+  margin: 0.8rem 0;
+}
+
+.guide-steps,
+.guide-sources {
+  margin: 0.75rem 0 1rem;
+  padding-left: 1.65rem;
+}
+
+.guide-steps li,
+.guide-sources li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.3rem;
+}
+
+.guide-steps li::marker,
+.guide-sources li::marker {
+  color: var(--terracotta);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.guide-transport__note {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--sand);
+  border-left: 3px solid var(--turquoise);
+  font-size: 0.88rem;
+}
+
+.guide-transport__note--safety {
+  border-left-color: var(--terracotta);
+}
+
+.guide-location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--sand-line);
+  border-bottom: 1px solid var(--sand-line);
+}
+
+.guide-location__identity {
+  display: grid;
+  gap: 0.25rem;
+  min-width: min(100%, 15rem);
+}
+
+.guide-location__identity code {
+  color: var(--charcoal-soft);
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+
+.guide-location__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.guide-map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.7rem;
+  color: var(--turquoise);
+  border: 1px solid var(--turquoise);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.guide-map-link:hover {
+  background: var(--sand-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.guide-transport__figure {
+  max-width: none;
+  margin: 1.2rem 0;
+}
+
+.guide-transport__figure--terminal {
+  max-width: 42rem;
+}
+
+.guide-transport__figure figcaption {
+  text-align: left;
+}
+
+.guide-transport__choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2rem;
+}
+
+.guide-transport__local-context {
+  color: var(--charcoal-soft);
+  font-size: 0.82rem;
+}
+
+.guide-table-hint {
+  display: none;
+}
+
+.guide-table-wrap {
+  max-width: 100%;
+  margin: 1rem 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.guide-table {
+  width: 100%;
+  min-width: 37rem;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.guide-table--checklist {
+  min-width: 31rem;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid var(--sand-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-table thead th {
+  color: var(--terracotta);
+  border-top: 1px solid var(--charcoal-soft);
+  border-bottom-color: var(--charcoal-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.025em;
+}
+
+.guide-table tbody th {
+  width: 22%;
+  font-weight: 650;
+}
+
+.guide-sources {
+  font-size: 0.8rem;
+}
+
+.guide-sources li {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 50rem) {
+  .guide-transport__choices {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .guide-transport__choices > :first-child {
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--sand-line);
+  }
+}
+
+@media (min-width: 64rem) {
+  .guide-transport__layout {
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .guide-transport__toc {
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+  }
+
+  .guide-transport__toc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-transport__section {
+    padding: 2.2rem 0;
+  }
+}
+
+@media (max-width: 35rem) {
+  .guide-page {
+    padding: 1.25rem 0.85rem 3rem;
+  }
+
+  .guide-transport {
+    margin-top: 2rem;
+    padding: 1rem 0.85rem;
+  }
+
+  .guide-transport__toc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-transport__section-header {
+    grid-template-columns: 1.9rem minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .guide-transport__section .guide-table-hint {
+    display: block;
+    margin: 0.6rem 0;
+    color: var(--charcoal-soft);
+    font-size: 0.76rem;
+  }
+
+  .guide-location__links,
+  .guide-map-link {
+    width: 100%;
+  }
+}
+
 .guide-figure {
   margin: 1.25rem auto;
   max-width: 34rem;
