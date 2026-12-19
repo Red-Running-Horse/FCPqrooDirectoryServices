@@ -840,6 +840,52 @@ export const attractions = [
   lastUpdated: "2026-12-17",
 },
 {
+  id: "x-pichil-lol-chuy",
+  category: "tours",
+  secondaryCategories: ["culture"],
+  name: {
+    es: "Experiencias Lol-Chuy (X-Pichil)",
+    en: "Lol-Chuy Experiences (X-Pichil)",
+  },
+  description: {
+    es: "Taller comunitario de bordado maya en el ejido X-Pichil, operado por la cooperativa Lol-Chuy, con siete generaciones de artesanas. Sus experiencias combinan aprendizaje de bordado con una maestra artesana (Ka'ansaj Chuy), cocina tradicional maya (Ko'ox Janal) y leyendas narradas en lengua maya (Tzikbal Kaj). La reserva es directa con la comunidad, sin intermediarios, a traves de reservanatura.org. Abierto todo el ano, de 9:00 a 17:00; se recomienda reservar con anticipacion.",
+    en: "Community-run Mayan embroidery workshop in the X-Pichil ejido, operated by the Lol-Chuy cooperative, with seven generations of craftswomen. Its experiences combine embroidery lessons with a master artisan (Ka'ansaj Chuy), traditional Maya cooking (Ko'ox Janal) and legends told in the Mayan language (Tzikbal Kaj). Booking is direct with the community, with no intermediaries, through reservanatura.org. Open year-round, 9:00 a.m. to 5:00 p.m.; advance reservation is recommended.",
+  },
+  latitude: 19.696196507638096,
+  longitude: -88.37620542474396,
+  status: "unverified",
+  locationAccuracy: "approximate",
+  directionsUrl: "https://maps.app.goo.gl/ywEYEpT96kFgsSUQ7",
+  address: {
+    es: "Ejido X-Pichil, Municipio de Felipe Carrillo Puerto, Quintana Roo",
+    en: "X-Pichil ejido, Municipality of Felipe Carrillo Puerto, Quintana Roo",
+  },
+  hoursDisplay: {
+    es: "Lun - Dom: 9:00 - 17:00 (reservar con anticipacion)",
+    en: "Mon - Sun: 9:00 a.m. - 5:00 p.m. (reserve in advance)",
+  },
+  phone: null,
+  whatsapp: null,
+  website: "https://reservanatura.org/en/areas-naturales/lol-chuy/",
+  verificationSourceUrls: [
+    "https://reservanatura.org/en/areas-naturales/lol-chuy/",
+  ],
+  verificationNote: {
+    es: "Informacion publicada por el area natural en su pagina oficial de reservanatura.org: identidad de la cooperativa, experiencias, horario de 9:00 a 17:00 todo el ano, temporada de enero a diciembre y pago en linea directo con la comunidad. Las coordenadas provienen de un pin de Google Maps aportado por el equipo y no se han verificado en campo. No se publican precios; el monto se define al reservar. Se recomienda coordinar la ubicacion exacta con la anfitriona antes de llegar.",
+    en: "Information published by the natural area on its official reservanatura.org page: the cooperative's identity, experiences, 9:00 a.m. to 5:00 p.m. hours year-round, January-to-December season and online payment direct with the community. Coordinates come from a Google Maps pin provided by the team and have not been field-verified. No prices are published; the amount is set at booking. Coordinating the exact location with the host before arrival is recommended.",
+  },
+  photos: [
+    {
+      url: "/img/lugares/x-pichil-lol-chuy.webp",
+      alt: {
+        es: "Artesana de la cooperativa Lol-Chuy presentando huipiles bordados en X-Pichil",
+        en: "Artisan from the Lol-Chuy cooperative presenting embroidered huipiles in X-Pichil",
+      },
+    },
+  ],
+  lastUpdated: "2026-12-19",
+},
+{
   id: "laguna-muyil-flotador-sian-kaan",
   category: "nature",
   secondaryCategories: ["tours"],

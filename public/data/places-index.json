@@ -177,6 +177,21 @@
     }
   },
   {
+    "id": "x-pichil-lol-chuy",
+    "category": "tours",
+    "secondaryCategories": [
+      "culture"
+    ],
+    "latitude": 19.696196507638096,
+    "longitude": -88.37620542474396,
+    "status": "unverified",
+    "locationAccuracy": "approximate",
+    "name": {
+      "es": "Experiencias Lol-Chuy (X-Pichil)",
+      "en": "Lol-Chuy Experiences (X-Pichil)"
+    }
+  },
+  {
     "id": "laguna-muyil-flotador-sian-kaan",
     "category": "nature",
     "secondaryCategories": [
