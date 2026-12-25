@@ -96,37 +96,6 @@ const events = [
     lastUpdated: "2026-10-06",
   },
   {
-    id: "congreso-avivamiento-llamas-de-fuego-2026",
-    title: {
-      es: "Congreso de Avivamiento 'Llamas de Fuego'",
-      en: "'Flames of Fire' Revival Congress",
-    },
-    description: {
-      es: "Congreso de avivamiento cristiano de dos días con el tema Llamas de Fuego. Evento público organizado por Congreso de Avivamiento en Felipe Carrillo Puerto; sede específica por confirmar.",
-      en: "Two-day Christian revival congress themed 'Flames of Fire.' Public event organized by Congreso de Avivamiento in Felipe Carrillo Puerto; specific venue to be confirmed.",
-    },
-    startAt: "2026-12-18",
-    endAt: "2026-12-19",
-    venue: {
-      name: {
-        es: "Felipe Carrillo Puerto (sede por confirmar)",
-        en: "Felipe Carrillo Puerto (venue to be confirmed)",
-      },
-    },
-    category: "culture",
-    image: {
-      url: "/img/eventos/congreso-avivamiento-llamas-de-fuego-2026.webp",
-      alt: {
-        es: "Cartel del Congreso de Avivamiento Llamas de Fuego",
-        en: "Poster for the 'Flames of Fire' Revival Congress",
-      },
-    },
-    contactNote: "Verified from Facebook event listing, 2026-10-15. No venue, schedule, or contact published yet — update when announced.",
-    sourceUrl: "https://www.facebook.com/events/930745553313771/",
-    status: "published",
-    lastUpdated: "2026-10-15",
-  },
-  {
     id: "selva-morena",
     promoted: true,
     kind: "offer",
@@ -179,62 +148,6 @@ const events = [
     lastUpdated: "2026-10-15",
   },
   {
-    id: "taller-derechos-agrarios-mujeres-2026",
-    title: {
-      es: "Taller: Derechos Agrarios de las Mujeres",
-      en: "Workshop: Women's Agrarian Rights",
-    },
-    description: {
-      es: "El Ayuntamiento de Felipe Carrillo Puerto invita al taller impulsado por la SEDATU: un espacio para conocer los derechos agrarios de las mujeres, resolver dudas y recibir orientación gratuita sobre trámites relacionados con la propiedad de la tierra. Acércate, infórmate y conoce tus derechos.",
-      en: "The Felipe Carrillo Puerto city council invites you to this workshop backed by SEDATU: a space to learn about women's agrarian rights, get questions answered and receive free guidance on land-ownership procedures. Come, learn and know your rights.",
-    },
-    startAt: "2026-12-19T10:00:00-05:00",
-    endAt: "2026-12-19T12:30:00-05:00",
-    venue: {
-      name: { es: "Casa Ejidal de Felipe Carrillo Puerto", en: "Casa Ejidal de Felipe Carrillo Puerto" },
-      latitude: 19.58247797882816,
-      longitude: -88.05112744106908,
-    },
-    category: "culture",
-    cost: { es: "Orientación gratuita", en: "Free guidance" },
-    image: {
-      url: "/img/eventos/taller-derechos-agrarios-mujeres-2026.webp",
-      alt: { es: "Cartel del taller Derechos Agrarios de las Mujeres", en: "Poster for the Women's Agrarian Rights workshop" },
-    },
-    contactNote: "Verified from the city council's Facebook post, Dec 2026. Organized with SEDATU (Secretaría de Desarrollo Agrario, Territorial y Urbano).",
-    sourceUrl: "https://www.facebook.com/share/p/1E9Qth6Sja/",
-    status: "published",
-    lastUpdated: "2026-12-04",
-  },
-  {
-    id: "santuario-muuchimbal-solsticio-invierno-2026",
-    title: {
-      es: "Muuchxiimbal 2026 — Solsticio de Invierno («Juntos caminemos»)",
-      en: "Muuchxiimbal 2026 — Winter Solstice ('Let's Walk Together')",
-    },
-    description: {
-      es: "«Juntos caminemos» — cierre de ciclo del Año 52 de 52 en el Centro Ceremonial Muuchimbal (Jacinto Pat, entrada Dos Ojos, Tulum). Domingo 20: recepción 2:00 pm, velas y antorchas en la pirámide, cena abierta, cuencos terapéuticos y Encendido del Fuego Nuevo a las 11:11 pm. Lunes 21: bautizo maya con la abuela Mari Coba, solsticio desde el templo, temazcal del Abuelo Gabriel Mazón, danza mexica y maya, reconocimiento a quienes cumplen 52 años; cierre 6:00 pm. Entrada libre; confirma en pixansunqu.com (el botón abre WhatsApp con tu confirmación ya escrita).",
-      en: "'Let's walk together' — closing of the 52-of-52 year cycle at the Muuchimbal Ceremonial Center (Jacinto Pat, Dos Ojos entrance, Tulum). Sunday 20: 2:00 pm reception, candles and torches at the pyramid, open dinner, therapeutic bowls, and the New Fire lighting at 11:11 pm. Monday 21: Maya baptism with grandmother Mari Coba, the solstice from the temple, Grandfather Gabriel Mazón's temazcal, Mexica and Maya dance, recognition of those turning 52; 6:00 pm close. Free entry; RSVP at pixansunqu.com (the button opens WhatsApp with your confirmation pre-written).",
-    },
-    startAt: "2026-12-20",
-    endAt: "2026-12-21",
-    venue: {
-      name: { es: "Centro Ceremonial Muuchimbal, Jacinto Pat (Entrada Dos Ojos, Tulum)", en: "Muuchimbal Ceremonial Center, Jacinto Pat (Dos Ojos entrance, Tulum)" },
-      latitude: 20.329810088929246,
-      longitude: -87.37675800758716,
-    },
-    category: "culture",
-    image: {
-      url: "/img/eventos/santuario-muuchimbal-solsticio-invierno-2026.webp",
-      alt: { es: "Cartel del Santuario Muuchimbal — Solsticio de Invierno 2026", en: "Poster for Muuchimbal Sanctuary — Winter Solstice 2026" },
-    },
-    cost: { es: "Entrada libre", en: "Free admission" },
-    contactNote: "Full program confirmed from the organizer, Dec 2026. Marker placed at the organizer's GPS pin; venue is near Tulum, outside the FCP map area. RSVP via pixansunqu.com (WhatsApp confirmation with headcount, incl. children's ages, for the kitchen). Poster phones: +52 998 114 7593.",
-    sourceUrl: "https://pixansunqu.com",
-    status: "published",
-    lastUpdated: "2026-12-06",
-  },
-  {
     id: "ruta-del-jaguar-fin-de-ano-2026",
     title: {
       es: "Ruta del Jaguar — Carrera Recreativa Fin de Año 12K",
@@ -269,6 +182,109 @@ const events = [
     sourceUrl: "https://www.facebook.com/share/p/1E92YFJYHG/",
     status: "published",
     lastUpdated: "2026-12-18",
+  },
+    {
+    id: "posada-familia-briceno-2026",
+    title: {
+      es: "Posada Familia Briceño Tec",
+      en: "Briceño Tec Family Posada",
+    },
+    description: {
+      es: "Como cada año, la Familia Briceño Tec invita a toda la gente de Felipe Carrillo Puerto a celebrar el nacimiento del Niño Dios: juguetes de regalo para los niños, dulces, comida y muchas sorpresas. Todos son bienvenidos.",
+      en: "As every year, the Briceño Tec family invites everyone in Felipe Carrillo Puerto to celebrate the birth of the Christ Child: gift toys for the children, candy, food and many more surprises. Everyone is welcome.",
+    },
+    startAt: "2026-12-25T12:00:00-05:00",
+    endAt: "2026-12-25",
+    venue: {
+      name: {
+        es: "Colonia Leona Vicario, calle 83 entre 56 y 58",
+        en: "Leona Vicario neighborhood, 83rd Street between 56 and 58",
+      },
+      latitude: 19.587333333333333,
+      longitude: -88.04869444444444,
+    },
+    category: "culture",
+    image: {
+      url: "/img/eventos/posada-familia-briceno-2026.webp",
+      aspectRatio: "756 / 1344",
+      alt: {
+        es: "Invitación de la Familia Briceño Tec a la posada navideña del 25 de diciembre en Felipe Carrillo Puerto",
+        en: "Briceño Tec family invitation to the Christmas posada on December 25 in Felipe Carrillo Puerto",
+      },
+    },
+    contactNote: "Organizer-supplied invitation and flyer received December 2026. Source: Familia Briceño Tec Facebook invitation. The supplied DMS coordinates 19°35'14.4\"N 88°02'55.3\"W convert to 19.587333333333333, -88.04869444444444 and match the Leona Vicario area. No fee or registration process was published.",
+    sourceUrl: "https://www.facebook.com/share/p/1Jnw4uEkxm/",
+    status: "published",
+    lastUpdated: "2026-12-25",
+  },
+  {
+    id: "mercado-comunitario-maya-kaan-2026",
+    title: {
+      es: "Mercado Comunitario Maya Ka'an",
+      en: "Maya Ka'an Community Market",
+    },
+    description: {
+      es: "Mercado artesanal instalado en el Parque del Medio Ambiente, a un costado de la Dirección de Turismo de Felipe Carrillo Puerto. Productores y creadores locales exhiben piezas de bejuco, salsas, chiles, galletas artesanales, textiles y derivados apícolas (miel, jabones y cremas) desde Yaxley. El espacio está abierto a quien desee comercializar, siempre que los productos sean artesanales y hechos por integrantes de la comunidad. Horario del 22 al 31 de diciembre: 10:00 a 17:00 (10:00 a 14:00 los días 24 y 31); no hay actividades del 25 al 27 de diciembre. Se proyecta mantener el mercado vinculado al módulo de información turística durante 2027.",
+      en: "Artisan market set up at Parque del Medio Ambiente, next to the Felipe Carrillo Puerto Tourism Office. Local producers exhibit bejuco pieces, salsas, chiles, artisanal cookies, textiles and beekeeping products (honey, soaps and creams) from Yaxley. The space is open to anyone who wishes to sell, as long as products are handmade by community members. Hours from December 22 to 31: 10:00 to 17:00 (10:00 to 14:00 on the 24th and 31st); no activities from December 25 to 27. The market is planned to continue alongside the tourist information module through 2027.",
+    },
+    startAt: "2026-12-22T10:00:00-05:00",
+    endAt: "2026-12-31",
+    venue: {
+      name: {
+        es: "Parque del Medio Ambiente, a un costado de la Dirección de Turismo",
+        en: "Parque del Medio Ambiente, next to the Tourism Office",
+      },
+      latitude: 19.576466908495277,
+      longitude: -88.04437968877505,
+    },
+    category: "culture",
+    image: {
+      url: "/img/eventos/mercado-comunitario-maya-kaan-2026.webp",
+      aspectRatio: "4 / 3",
+      alt: {
+        es: "Puesto del mercado comunitario Maya Ka'an con artesanías de bejuco en Felipe Carrillo Puerto",
+        en: "Maya Ka'an community market stall with bejuco crafts in Felipe Carrillo Puerto",
+      },
+    },
+    contactNote: "Details from the municipal Tourism Office announcement (director Zendy Euán) via Facebook, December 2026. Schedule per the official announcement: Dec 22-23 and Dec 28-30 from 10:00 to 17:00, Dec 24 and Dec 31 from 10:00 to 14:00, closed Dec 25-27; the listing spans Dec 22-31 with the pause documented here. Coordinates from the organizer-supplied Google Maps pin. No admission fee is charged; product prices are set by each producer.",
+    sourceUrl: "https://www.facebook.com/share/1AKHEQhT5p/",
+    status: "published",
+    lastUpdated: "2026-12-25",
+  },
+    {
+    id: "polis-mtb-3er-aniversario-2027",
+    title: {
+      es: "3er Aniversario Polis MTB — Rodada Recreativa",
+      en: "Polis MTB 3rd Anniversary — Group Ride",
+    },
+    description: {
+      es: "El club Polis MTB celebra su tercer aniversario con una rodada recreativa: «Todos juntos comenzamos, todos juntos terminamos». Salida de Expomor en José María Morelos. La cuota de recuperación de $150.00 incluye hidratación y comida. La hora de salida no fue publicada; confirma al inscribirte.",
+      en: "The Polis MTB club celebrates its third anniversary with a recreational group ride: 'We all start together, we all finish together.' Departing from Expomor in José María Morelos. The $150.00 recovery fee includes hydration and food. The start time was not published; confirm when registering.",
+    },
+    startAt: "2027-01-10",
+    // No start time was published by the organizers.
+    endAt: "2027-01-10",
+    venue: {
+      name: {
+        es: "Expomor, José María Morelos",
+        en: "Expomor, José María Morelos",
+      },
+      latitude: 19.749342393814878,
+      longitude: -88.70857417112671,
+    },
+    category: "culture",
+    image: {
+      url: "/img/eventos/polis-mtb-3er-aniversario-2027.webp",
+      aspectRatio: "526 / 702",
+      alt: {
+        es: "Cartel de la rodada recreativa del 3er Aniversario Polis MTB del 10 de enero de 2027",
+        en: "Poster for the Polis MTB 3rd Anniversary recreational ride on January 10, 2027",
+      },
+    },
+    contactNote: "Organizer-supplied flyer and brief received December 2026. Source: Polis MTB Facebook announcement. The $150.00 recovery fee includes hydration and food; registration is by transfer with receipt, full name, club and photo sent to the organizer's phone (997 141 1930) — payment details intentionally omitted from the listing. Venue coordinates from the organizer's Expomor pin in José María Morelos, outside the FCP map area. No start time was published.",
+    sourceUrl: "https://www.facebook.com/share/1ChLS2i7Wv/",
+    status: "published",
+    lastUpdated: "2026-12-25",
   },
 ];
 
