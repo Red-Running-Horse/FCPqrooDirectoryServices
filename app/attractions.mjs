@@ -757,6 +757,38 @@ export const attractions = [
   lastUpdated: "2026-10-13",
 },
 {
+  id: "colectivos-tulum-fcp",
+  category: "transport",
+  name: {
+    es: "Colectivos a Tulum y la Zona Maya",
+    en: "Colectivos to Tulum and the Zona Maya",
+  },
+  description: {
+    es: "Salidas de colectivos (vans) hacia Tulum y comunidades de la Zona Maya, junto a la terminal ADO en el centro. Los vehículos salen al llenarse; pregunta por el servicio directo. Lleva pesos en efectivo en billetes pequeños; la guía del viajero cita ~MXN 60–80 a Tulum (tarifa con fecha de verificación).",
+    en: "Colectivo (van) departures to Tulum and Zona Maya communities, next to the downtown ADO terminal. Vans leave when full; ask for the direct service. Carry small peso notes in cash; the traveler guide quotes ~MXN 60–80 to Tulum (dated fare).",
+  },
+  latitude: 19.581830124675594,
+  longitude: -88.04368691064222,
+  status: "verified",
+  locationAccuracy: "exact",
+  directionsUrl: "https://maps.app.goo.gl/s3EiGGhuNvWd4SvN6",
+  address: {
+    es: "Junto a la terminal ADO, centro de Felipe Carrillo Puerto, Quintana Roo",
+    en: "Next to the ADO terminal, downtown Felipe Carrillo Puerto, Quintana Roo",
+  },
+  hoursDisplay: {
+    es: "Salidas al llenarse, de día; confirma el último servicio",
+    en: "Leave when full, daytime; confirm the last departure",
+  },
+  phone: null,
+  whatsapp: null,
+  verificationNote: {
+    es: "Ubicación aportada por el equipo local (pin de Google Maps, 2026-12-27) junto a la terminal ADO, coherente con la guía del viajero que describe las salidas de colectivos «junto a la terminal». No se publican horarios ni tarifas fijas porque varían; la guía cita ~MXN 60–80 a Tulum como tarifa fechada.",
+    en: "Location supplied by the local team (Google Maps pin, 2026-12-27) next to the ADO terminal, consistent with the traveler guide describing colectivo departures 'near the terminal'. No fixed schedules or fares are published because they vary; the guide quotes ~MXN 60–80 to Tulum as a dated fare.",
+  },
+  lastUpdated: "2026-12-27",
+},
+{
   id: "zona-arqueologica-muyil-chunyaxche",
   category: "culture",
   secondaryCategories: ["nature"],

@@ -183,40 +183,6 @@ const events = [
     status: "published",
     lastUpdated: "2026-12-18",
   },
-    {
-    id: "posada-familia-briceno-2026",
-    title: {
-      es: "Posada Familia Briceño Tec",
-      en: "Briceño Tec Family Posada",
-    },
-    description: {
-      es: "Como cada año, la Familia Briceño Tec invita a toda la gente de Felipe Carrillo Puerto a celebrar el nacimiento del Niño Dios: juguetes de regalo para los niños, dulces, comida y muchas sorpresas. Todos son bienvenidos.",
-      en: "As every year, the Briceño Tec family invites everyone in Felipe Carrillo Puerto to celebrate the birth of the Christ Child: gift toys for the children, candy, food and many more surprises. Everyone is welcome.",
-    },
-    startAt: "2026-12-25T12:00:00-05:00",
-    endAt: "2026-12-25",
-    venue: {
-      name: {
-        es: "Colonia Leona Vicario, calle 83 entre 56 y 58",
-        en: "Leona Vicario neighborhood, 83rd Street between 56 and 58",
-      },
-      latitude: 19.587333333333333,
-      longitude: -88.04869444444444,
-    },
-    category: "culture",
-    image: {
-      url: "/img/eventos/posada-familia-briceno-2026.webp",
-      aspectRatio: "756 / 1344",
-      alt: {
-        es: "Invitación de la Familia Briceño Tec a la posada navideña del 25 de diciembre en Felipe Carrillo Puerto",
-        en: "Briceño Tec family invitation to the Christmas posada on December 25 in Felipe Carrillo Puerto",
-      },
-    },
-    contactNote: "Organizer-supplied invitation and flyer received December 2026. Source: Familia Briceño Tec Facebook invitation. The supplied DMS coordinates 19°35'14.4\"N 88°02'55.3\"W convert to 19.587333333333333, -88.04869444444444 and match the Leona Vicario area. No fee or registration process was published.",
-    sourceUrl: "https://www.facebook.com/share/p/1Jnw4uEkxm/",
-    status: "published",
-    lastUpdated: "2026-12-25",
-  },
   {
     id: "mercado-comunitario-maya-kaan-2026",
     title: {

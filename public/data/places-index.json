@@ -150,6 +150,18 @@
     }
   },
   {
+    "id": "colectivos-tulum-fcp",
+    "category": "transport",
+    "latitude": 19.581830124675594,
+    "longitude": -88.04368691064222,
+    "status": "verified",
+    "locationAccuracy": "exact",
+    "name": {
+      "es": "Colectivos a Tulum y la Zona Maya",
+      "en": "Colectivos to Tulum and the Zona Maya"
+    }
+  },
+  {
     "id": "zona-arqueologica-muyil-chunyaxche",
     "category": "culture",
     "secondaryCategories": [
