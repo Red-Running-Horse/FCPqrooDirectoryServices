@@ -1822,8 +1822,8 @@ export const attractions = [
       {
         url: "/img/lugares/naatik-language-culture-institute.webp",
         alt: {
-          es: "Na'atik — aprende español, aprende maya, genera impacto",
-          en: "Na'atik — learn Spanish, learn Maya, make an impact",
+          es: "Fachada del Instituto de Lenguas y Cultura Na'atik",
+          en: "Entrance of the Na'atik Language and Culture Institute",
         },
       },
     ],
