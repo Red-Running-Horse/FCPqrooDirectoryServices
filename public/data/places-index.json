@@ -546,5 +546,20 @@
       "es": "Jimmy — Cochinita Pibil",
       "en": "Jimmy — Cochinita Pibil"
     }
+  },
+  {
+    "id": "naatik-language-culture-institute",
+    "category": "culture",
+    "secondaryCategories": [
+      "tours"
+    ],
+    "latitude": 19.5734244321745,
+    "longitude": -88.03964000944781,
+    "status": "unverified",
+    "locationAccuracy": "approximate",
+    "name": {
+      "es": "Na'atik — Instituto de Lenguas y Cultura",
+      "en": "Na'atik Language and Culture Institute"
+    }
   }
 ]

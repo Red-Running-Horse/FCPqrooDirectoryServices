@@ -1776,6 +1776,59 @@ export const attractions = [
     ],
     lastUpdated: "2026-12-14",
   },
+    {
+    id: "naatik-language-culture-institute",
+    category: "culture",
+    secondaryCategories: ["tours"],
+    name: {
+      es: "Na'atik — Instituto de Lenguas y Cultura",
+      en: "Na'atik Language and Culture Institute",
+    },
+    description: {
+      es: "Instituto cultural sin fines de lucro con cursos de español y lengua maya para visitantes y locales, además de recorridos culturales por la Zona Maya. Espacio inclusivo (LGBTQ+ friendly, sanitarios neutrales) con accesibilidad para sillas de ruedas. Clases en línea y presenciales; se identifica como empresa de propiedad de mujeres.",
+      en: "A non-profit cultural institute offering Spanish and Maya language courses for visitors and locals, plus cultural tours of the Zona Maya. An inclusive space (LGBTQ+ friendly, gender-neutral restrooms) with wheelchair accessibility. Online and on-site classes; identifies as women-owned.",
+    },
+    latitude: 19.5734244321745,
+    longitude: -88.03964000944781,
+    status: "unverified",
+    locationAccuracy: "approximate",
+    directionsUrl: "https://maps.app.goo.gl/swdjVaaXUgZBYJJq6",
+    address: {
+      es: "Calle 57 #562, Col. Francisco May, C.P. 77240, Felipe Carrillo Puerto, Quintana Roo",
+      en: "57 Street #562, Francisco May neighborhood, ZIP 77240, Felipe Carrillo Puerto, Quintana Roo",
+    },
+    hoursDisplay: {
+      es: "Clases en línea y presenciales; consulta horarios al inscribirte",
+      en: "Online and on-site classes; check schedules when enrolling",
+    },
+    phone: "+52 446 239 6346",
+    whatsapp: null,
+    email: "mas@naatikmexico.org",
+    website: "https://naatikmexico.org/",
+    socialLinks: {
+      facebook: "https://www.facebook.com/NaatikMexico",
+      instagram: "https://www.instagram.com/naatikmexico/",
+      youtube: "https://www.youtube.com/@NaatikMexico",
+    },
+    verificationSourceUrls: [
+      "https://naatikmexico.org/",
+      "https://maps.app.goo.gl/swdjVaaXUgZBYJJq6",
+    ],
+    verificationNote: {
+      es: "Identidad, dirección, contacto y servicios publicados por el propio instituto (naatikmexico.org y su ficha de Google Maps, dic 2026). El teléfono corresponde al equipo de clases en línea. Accesibilidad y amenidades según su ficha pública. Cursos y recorridos requieren inscripción previa; no se publican precios — consultar directamente.",
+      en: "Identity, address, contact details and services published by the institute itself (naatikmexico.org and its Google Maps listing, Dec 2026). The phone number belongs to the online classes team. Accessibility and amenities per its public listing. Courses and tours require advance enrollment; prices are not published — inquire directly.",
+    },
+    photos: [
+      {
+        url: "/img/lugares/naatik-language-culture-institute.webp",
+        alt: {
+          es: "Na'atik — aprende español, aprende maya, genera impacto",
+          en: "Na'atik — learn Spanish, learn Maya, make an impact",
+        },
+      },
+    ],
+    lastUpdated: "2026-12-30",
+  },
 ];
 
 export function filterAttractions(category, query = "") {
